@@ -1,6 +1,9 @@
+import { generateOperational, OperationalError, CONTRACT_VERSION, PROMPT_VERSION } from '../supabase/functions/analyze/operational.mjs';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+
+const knowledge = JSON.parse(readFileSync(new URL('../supabase/functions/analyze/knowledge.json', import.meta.url), 'utf8'));
 
 const loadEnvFile = (relativePath) => {
   const absolutePath = resolve(process.cwd(), relativePath);
@@ -88,12 +91,6 @@ const buildJsonHeaders = (requestOrigin) => ({
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 });
 
-const ROLE_LABELS = {
-  group: 'Chef de groupe',
-  column: 'Chef de colonne',
-  site: 'Chef de site'
-};
-
 const SUPPORTED_TYPES = new Set(['group', 'column', 'site', 'communication']);
 
 const normalizeText = (value, fallback = '') => (
@@ -109,42 +106,6 @@ const normalizeTextList = (value) => (
 const isPlainObject = (value) => (
   Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 );
-
-const serializeDoctrineContext = (value) => {
-  if (typeof value === 'string') return value.trim();
-  if (!isPlainObject(value)) return '';
-
-  const sections = [];
-  const orderedKeys = [
-    'principes_cles',
-    'objectifs',
-    'idees_manoeuvre',
-    'moyens_standards_td',
-    'contexte'
-  ];
-  const entries = orderedKeys
-    .filter((key) => key in value)
-    .map((key) => [key, value[key]]);
-
-  for (const [key, rawSection] of entries) {
-    if (typeof rawSection === 'string') {
-      const content = rawSection.trim();
-      if (content) sections.push(`${key}:\n- ${content}`);
-      continue;
-    }
-
-    if (Array.isArray(rawSection)) {
-      const items = rawSection
-        .map((item) => (typeof item === 'string' ? item.trim() : ''))
-        .filter(Boolean);
-      if (items.length) {
-        sections.push(`${key}:\n${items.map((item) => `- ${item}`).join('\n')}`);
-      }
-    }
-  }
-
-  return sections.join('\n\n');
-};
 
 const buildJsonResponse = (res, status, payload, requestOrigin) => {
   res.writeHead(status, buildJsonHeaders(requestOrigin));
@@ -213,82 +174,6 @@ const verifySupabaseToken = async (authorizationHeader) => {
   };
 };
 
-const MANEUVER_ITEM_SCHEMA = {
-  type: 'object',
-  properties: {
-    mission: { type: 'string' },
-    moyen: { type: 'string' },
-    moyen_supp: { type: 'string' },
-    details: { type: 'string' },
-    objective_id: { type: 'string' },
-    order_in_objective: { type: 'integer' },
-    color: { type: 'string' }
-  },
-  required: ['mission', 'moyen', 'moyen_supp', 'details', 'objective_id', 'order_in_objective', 'color'],
-  additionalProperties: false
-};
-
-const ORDER_SCHEMA = {
-  type: 'object',
-  properties: {
-    S: { type: 'string' },
-    A: { type: 'array', items: { type: 'string' } },
-    O: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          type: { type: 'string', enum: ['objective'] },
-          id: { type: 'string' },
-          content: { type: 'string' }
-        },
-        required: ['type', 'id', 'content'],
-        additionalProperties: false
-      }
-    },
-    I: { type: 'array', items: MANEUVER_ITEM_SCHEMA },
-    E: { type: 'array', items: MANEUVER_ITEM_SCHEMA },
-    L: { type: 'array', items: { type: 'string' } },
-    C: { type: 'string' }
-  },
-  required: ['S', 'A', 'O', 'I', 'E', 'L', 'C'],
-  additionalProperties: false
-};
-
-const buildOperationalPrompt = (payload) => {
-  const roleLabel = ROLE_LABELS[payload.type] || 'Chef de groupe';
-  const secondaryRisks = normalizeTextList(payload.secondaryRisks);
-  const doctrineContext = serializeDoctrineContext(payload.doctrine_context);
-  return [
-    `Rôle: ${roleLabel}`,
-    `Dominante: ${normalizeText(payload.dominante, 'Non précisée')}`,
-    `Risques secondaires: ${secondaryRisks.length ? secondaryRisks.join(', ') : 'Aucun'}`,
-    payload.extraContext ? `Contexte complémentaire: ${normalizeText(payload.extraContext)}` : null,
-    doctrineContext ? `Doctrine contextuelle:\n${doctrineContext}` : null,
-    'Consignes tactiques:',
-    '- Produis un ordre initial de secours structuré, bref, doctrinal et immédiatement exploitable.',
-    '- N invente jamais de faits certains si absents. Si une information critique manque, traite-la comme une incertitude à lever.',
-    '- Raisonner avec la grille Source -> Flux -> Cibles et prioriser: sauvetage / mise en sécurité, réduction de la menace, protection des biens et de l environnement.',
-    '- Utilise prioritairement les formulations doctrinales fournies dans la doctrine si elles sont pertinentes pour la situation.',
-    '- La section S doit contenir uniquement les faits observés ou raisonnablement déduits, sans ordre ni moyen engagé.',
-    '- La section O contient au maximum 3 objectifs, chacun avec un verbe à l infinitif, directement déduits de S.',
-    '- La section I décrit comment atteindre les objectifs. Ne cite pas d engin si ce n est pas indispensable. Lie chaque idée à objective_id quand possible.',
-    '- La section E traduit les idées en missions concrètes attribuées à des moyens cohérents. Utilise la nomenclature des groupes constitués si la doctrine la fournit et qu un renfort est nécessaire.',
-    '- La section C reste limitée au niveau chef de groupe.',
-    'Consignes de structure:',
-    '- Crée des objectifs avec ids stables de la forme OBJ-1, OBJ-2, OBJ-3.',
-    '- Chaque item de O doit respecter exactement la forme { "type": "objective", "id": "...", "content": "..." }.',
-    '- Lie les idées de manoeuvre et missions à objective_id. Utilise une chaîne vide si non lié.',
-    '- order_in_objective commence à 1 pour les éléments liés, sinon 0.',
-    '- moyen peut rester vide si le moyen n est pas connu.',
-    '- moyen_supp, details et color doivent être présents et peuvent être des chaînes vides.',
-    '- Respecte strictement le schéma JSON demandé. Aucun champ supplémentaire.',
-    '',
-    'Situation brute:',
-    normalizeText(payload.situation)
-  ].filter(Boolean).join('\n');
-};
-
 const buildCommunicationPrompt = (payload) => {
   const secondaryRisks = normalizeTextList(payload.secondaryRisks);
   return [
@@ -313,22 +198,10 @@ const buildCommunicationPrompt = (payload) => {
   ].filter(Boolean).join('\n');
 };
 
-const buildOperationalPromptVariables = (payload) => ({
-  type_risque_principal: normalizeText(payload.dominante),
-  types_risque_secondaires: normalizeTextList(payload.secondaryRisks).join(', '),
-  description_situation: normalizeText(payload.situation),
-  contexte_complementaire: normalizeText(payload.extraContext)
-});
-
-const shouldUseHostedOperationalPrompt = (payload) => (
-  payload?.type === 'group'
-  && Boolean(OPENAI_OPERATIONAL_PROMPT_ID)
-  && Boolean(OPENAI_OPERATIONAL_VECTOR_STORE_ID)
-);
-
 const callOpenAI = async (body) => {
   const response = await fetch('https://api.openai.com/v1/responses', {
     method: 'POST',
+    signal: AbortSignal.timeout(45_000),
     headers: {
       Authorization: `Bearer ${OPENAI_API_KEY}`,
       'Content-Type': 'application/json'
@@ -367,102 +240,7 @@ const extractOutputText = (responsePayload) => {
   return fragments.join('\n').trim();
 };
 
-const normalizeOperationalOrder = (parsed) => {
-  const objectives = Array.isArray(parsed?.O) ? parsed.O : [];
-  const maneuverItems = Array.isArray(parsed?.I) ? parsed.I : [];
-  const executionItems = Array.isArray(parsed?.E) ? parsed.E : [];
-
-  return {
-    S: normalizeText(parsed?.S, 'Situation non renseignee'),
-    A: normalizeTextList(parsed?.A),
-    O: objectives.map((objective, index) => ({
-      type: 'objective',
-      id: normalizeText(objective?.id, `OBJ-${index + 1}`),
-      content: normalizeText(objective?.content, `Objectif ${index + 1}`)
-    })),
-    I: maneuverItems.map((item) => ({
-      mission: normalizeText(item?.mission),
-      moyen: normalizeText(item?.moyen),
-      moyen_supp: normalizeText(item?.moyen_supp),
-      details: normalizeText(item?.details),
-      objective_id: normalizeText(item?.objective_id),
-      order_in_objective: Number.isInteger(item?.order_in_objective) ? item.order_in_objective : 0,
-      color: normalizeText(item?.color)
-    })),
-    E: executionItems.map((item) => ({
-      mission: normalizeText(item?.mission),
-      moyen: normalizeText(item?.moyen),
-      moyen_supp: normalizeText(item?.moyen_supp),
-      details: normalizeText(item?.details),
-      objective_id: normalizeText(item?.objective_id),
-      order_in_objective: Number.isInteger(item?.order_in_objective) ? item.order_in_objective : 0,
-      color: normalizeText(item?.color)
-    })),
-    L: normalizeTextList(parsed?.L),
-    C: normalizeText(parsed?.C, 'Commandement non renseigne')
-  };
-};
-
-const analyzeOperational = async (payload) => {
-  const useHostedPrompt = shouldUseHostedOperationalPrompt(payload);
-  const requestBody = useHostedPrompt
-    ? {
-        model: OPENAI_MODEL,
-        prompt: {
-          id: OPENAI_OPERATIONAL_PROMPT_ID,
-          ...(OPENAI_OPERATIONAL_PROMPT_VERSION ? { version: OPENAI_OPERATIONAL_PROMPT_VERSION } : {}),
-          variables: buildOperationalPromptVariables(payload)
-        },
-        tools: [
-          {
-            type: 'file_search',
-            vector_store_ids: [OPENAI_OPERATIONAL_VECTOR_STORE_ID]
-          }
-        ],
-        text: {
-          format: {
-            type: 'json_schema',
-            name: 'atlas_operational_order',
-            schema: ORDER_SCHEMA,
-            strict: true
-          }
-        }
-      }
-    : {
-        model: OPENAI_MODEL,
-        input: [
-          {
-            role: 'system',
-            content: 'Tu rediges des ordres initiaux de secours francais. Reponds uniquement dans le schema JSON demande.'
-          },
-          {
-            role: 'user',
-            content: buildOperationalPrompt(payload)
-          }
-        ],
-        text: {
-          format: {
-            type: 'json_schema',
-            name: 'atlas_operational_order',
-            schema: ORDER_SCHEMA,
-            strict: true
-          }
-        }
-      };
-
-  const responsePayload = await callOpenAI(requestBody);
-
-  const outputText = extractOutputText(responsePayload);
-  if (!outputText) {
-    throw new Error('OpenAI a retourne une reponse vide.');
-  }
-
-  return {
-    result: normalizeOperationalOrder(JSON.parse(outputText)),
-    model: responsePayload?.model || OPENAI_MODEL,
-    source: useHostedPrompt ? 'hosted-prompt' : 'local-proxy-prompt'
-  };
-};
+const analyzeOperational = (payload) => generateOperational(payload, knowledge, OPENAI_MODEL, callOpenAI);
 
 const analyzeCommunication = async (payload) => {
   const responsePayload = await callOpenAI({
@@ -505,6 +283,9 @@ const handleHealth = async (req, res) => {
     supabase_auth_configured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY),
     model: OPENAI_MODEL,
     communication_model: OPENAI_COMMUNICATION_MODEL,
+    operational_contract_version: CONTRACT_VERSION,
+    operational_prompt_runtime_version: PROMPT_VERSION,
+    hosted_operational_prompt_active: false,
     operational_prompt_configured: Boolean(OPENAI_OPERATIONAL_PROMPT_ID),
     operational_vector_store_configured: Boolean(OPENAI_OPERATIONAL_VECTOR_STORE_ID),
     operational_prompt_id: OPENAI_OPERATIONAL_PROMPT_ID || null,
@@ -603,6 +384,10 @@ const server = createServer(async (req, res) => {
       error: 'Route introuvable.'
     }, requestOrigin);
   } catch (error) {
+    if (error instanceof OperationalError) {
+      buildJsonResponse(res, error.status, { error: error.message, code: error.code, issues: error.issues }, requestOrigin);
+      return;
+    }
     console.error('[atlas-ai-proxy] fatal error', error);
     const message = error instanceof Error ? error.message : 'Erreur interne du proxy.';
     buildJsonResponse(res, 500, {

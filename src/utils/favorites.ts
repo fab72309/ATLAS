@@ -44,7 +44,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { key: 'functions', label: 'Fonctions opérationnelles', path: '/functions' },
-  { key: 'communication', label: 'Communication OPS', path: '/command-type/communication' },
+  { key: 'communication', label: 'Communication OPS', path: '/communication' },
   { key: 'zoning', label: 'Zonage opérationnel', path: '/operational-zoning' },
   { key: 'group', label: 'Chef de groupe', path: '/command-type/group' },
   { key: 'column', label: 'Chef de colonne', path: '/command-type/column' },

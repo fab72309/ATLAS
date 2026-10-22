@@ -53,6 +53,13 @@ describe('Home', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/functions');
   });
 
+  it('routes the communication action to its dedicated module', () => {
+    renderHome();
+
+    fireEvent.click(screen.getByRole('button', { name: /ouvrir communication ops/i }));
+    expect(screen.getByTestId('location')).toHaveTextContent('/communication');
+  });
+
   it('opens the history dialog from the visible history action', () => {
     renderHome();
 

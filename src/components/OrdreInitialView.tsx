@@ -10,14 +10,18 @@ import type { Swiper as SwiperInstance } from 'swiper';
 import 'swiper/css';
 import { analyzeEmergency } from '../utils/openai';
 import { logInterventionEvent } from '../utils/atlasTelemetry';
-import { parseOrdreInitial } from '../utils/soiec';
+import { generateOrdreInitialText, parseOrdreInitial } from '../utils/soiec';
 import { useOctTree, type OctTreeNode } from '../utils/octTreeStore';
+import OperationalContextFields, { type OperationalContextValue } from './OperationalContextFields';
+import { useProfile } from '../contexts/ProfileContext';
+import { buildDoctrineMeans } from '../utils/meansCatalog';
 
 interface OrdreInitialViewProps {
   ordre: OrdreInitial | null;
   onChange?: (ordre: OrdreInitial) => void;
   hideToolbar?: boolean;
   dominante?: DominanteType;
+  secondaryRisks?: DominanteType[];
   means?: { name: string; status: 'sur_place' | 'demande' }[];
   type?: 'group' | 'column' | 'site' | 'communication';
   boardRef?: React.RefObject<HTMLDivElement>;
@@ -50,6 +54,7 @@ interface ColumnData {
   title: string;
   letter: string;
   color: string;
+  guidance?: string;
   items: CardItem[];
 }
 
@@ -75,6 +80,22 @@ const findFirstCos = (node: OctTreeNode | null): OctTreeNode | null => {
   }
   return null;
 };
+
+const findOctNode = (node: OctTreeNode | null, predicate: (candidate: OctTreeNode) => boolean): OctTreeNode | null => {
+  if (!node) return null;
+  if (predicate(node)) return node;
+  for (const child of node.children) {
+    const found = findOctNode(child, predicate);
+    if (found) return found;
+  }
+  return null;
+};
+
+const createOctSectorId = () => (
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? `ai-sector-${crypto.randomUUID()}`
+    : `ai-sector-${Date.now()}-${Math.random().toString(16).slice(2)}`
+);
 
 const ITEM_COLORS = ['red', 'green', 'violet', 'blue', 'orange'] as const;
 type ItemColor = typeof ITEM_COLORS[number];
@@ -166,9 +187,15 @@ const getPrimaryPlaceholder = (colId: string) => PRIMARY_PLACEHOLDERS[colId] ?? 
 
 const buildColumnsFromOrdre = (
   ordre: OrdreInitial | null,
-  useExtendedLayout: boolean
+  useExtendedLayout: boolean,
+  type: OrdreInitialViewProps['type']
 ): Record<string, ColumnData> => {
   const sectionColors = ordre?._colors ?? {};
+  const anticipationGuidance = type === 'column'
+    ? 'Sans action des secours : recenser les dégradations possibles dans environ deux heures.'
+    : type === 'site'
+      ? 'Sans action des secours : envisager largement les évolutions possibles et aggravations graves entre deux et six heures.'
+      : undefined;
   const resolveItemKind = (record?: Record<string, unknown> | null): CardKind | undefined => {
     if (!record) return undefined;
     const rawKind = typeof record.type === 'string'
@@ -333,7 +360,7 @@ const buildColumnsFromOrdre = (
   if (!ordre) {
     return {
       S: { id: 'S', title: 'Situation', letter: 'S', color: 'slate', items: [] },
-      ...(useExtendedLayout ? { A: { id: 'A', title: 'Anticipation', letter: 'A', color: 'slate', items: [] } } : {}),
+      ...(useExtendedLayout ? { A: { id: 'A', title: 'Anticipation', letter: 'A', color: 'slate', guidance: anticipationGuidance, items: [] } } : {}),
       O: { id: 'O', title: 'Objectif', letter: 'O', color: 'slate', items: [] },
       I: { id: 'I', title: 'Idée de manœuvre', letter: 'I', color: 'slate', items: [] },
       E: { id: 'E', title: 'Exécution', letter: 'E', color: 'slate', items: [] },
@@ -345,7 +372,7 @@ const buildColumnsFromOrdre = (
   return {
     S: { id: 'S', title: 'Situation', letter: 'S', color: 'slate', items: processItems(ordre.S, 'simple', sectionColors.S, 'text') },
     ...(useExtendedLayout
-      ? { A: { id: 'A', title: 'Anticipation', letter: 'A', color: 'slate', items: processItems(ordre.A, 'simple', sectionColors.A, 'text') } }
+      ? { A: { id: 'A', title: 'Anticipation', letter: 'A', color: 'slate', guidance: anticipationGuidance, items: processItems(ordre.A, 'simple', sectionColors.A, 'text') } }
       : {}),
     O: { id: 'O', title: 'Objectif', letter: 'O', color: 'slate', items: processItems(ordre.O, 'simple', sectionColors.O, 'objective') },
     I: { id: 'I', title: 'Idée de manœuvre', letter: 'I', color: 'slate', items: processItems(ordre.I, 'idea', sectionColors.I) },
@@ -362,6 +389,7 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
   onChange,
   hideToolbar = false,
   dominante,
+  secondaryRisks = [],
   means = [],
   type = 'group',
   boardRef,
@@ -372,6 +400,8 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
   mobileIntroSlides = []
 }) => {
   const [columns, setColumns] = useState<Record<string, ColumnData>>({});
+  const latestColumnsRef = useRef(columns);
+  latestColumnsRef.current = columns;
   const [draggedItem, setDraggedItem] = useState<{ id: string, sourceCol: string } | null>(null);
   const [editingItem, setEditingItem] = useState<{ id: string, colId: string, content: string, mission?: string, moyen?: string, moyen_supp?: string, details?: string, color?: ItemColor, kind?: CardKind } | null>(null);
   const [addModal, setAddModal] = useState<{ colId: string } | null>(null);
@@ -380,18 +410,72 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
   const [ideaNumberError, setIdeaNumberError] = useState<string | null>(null);
   const [activeColorPickerId, setActiveColorPickerId] = useState<string | null>(null);
   const ideaNumberPopoverRef = useRef<HTMLDivElement | null>(null);
-  const { tree: octTree } = useOctTree();
+  const { tree: octTree, setTree: setOctTree } = useOctTree();
+  const { profile } = useProfile();
   const skipPropSyncRef = useRef(false);
   const [isListening, setIsListening] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const speechServiceRef = useRef<SpeechRecognitionService | null>(null);
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+  const assistanceRef = useRef(ordre?._assistance);
+  const [pendingProposal, setPendingProposal] = useState<OrdreInitial | null>(null);
+  const [appliedSectorIds, setAppliedSectorIds] = useState<string[]>([]);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [operationalContext, setOperationalContext] = useState<OperationalContextValue>({
+    operationalFunction: '', scope: '', availableMeanIds: [], facts: []
+  });
+  const meansSignature = JSON.stringify(means);
+  const situationRiskSignature = JSON.stringify({ interventionId, type, situation: (columns.S?.items ?? []).map(item => item.content), risks: [dominante, ...secondaryRisks] });
+  const contextSignatures = useRef({ means: meansSignature, situation: situationRiskSignature });
+  // Invalidate at render time as well as in state: never send a stale confirmation.
+  const activeOperationalContext = {
+    ...operationalContext,
+    availableMeanIds: contextSignatures.current.means === meansSignature ? operationalContext.availableMeanIds : [],
+    facts: contextSignatures.current.situation === situationRiskSignature ? operationalContext.facts : []
+  };
+  useEffect(() => {
+    const meansChanged = contextSignatures.current.means !== meansSignature;
+    const situationChanged = contextSignatures.current.situation !== situationRiskSignature;
+    if (!meansChanged && !situationChanged) return;
+    contextSignatures.current = { means: meansSignature, situation: situationRiskSignature };
+    setOperationalContext(previous => ({
+      ...previous,
+      availableMeanIds: meansChanged ? [] : previous.availableMeanIds,
+      facts: situationChanged ? [] : previous.facts
+    }));
+  }, [meansSignature, situationRiskSignature]);
   const mobileSwiperRef = useRef<SwiperInstance | null>(null);
   const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
   const doctrineData = useMemo(
     () => (dominante ? OFFLINE_DOCTRINE_SUGGESTIONS[dominante as keyof typeof OFFLINE_DOCTRINE_SUGGESTIONS] ?? null : null),
     [dominante]
   );
+  const operatorName = useMemo(
+    () => [profile?.first_name, profile?.last_name].filter((value): value is string => Boolean(value?.trim())).join(' ').trim(),
+    [profile?.first_name, profile?.last_name]
+  );
+  const meansCatalog = useMemo(
+    () => buildDoctrineMeans().map((entry) => ({
+      id: entry.name,
+      label: entry.name,
+      category: entry.category,
+      capabilities: entry.capabilities || '',
+      is_group: Boolean(entry.isGroup)
+    })),
+    []
+  );
+  const octContext = useMemo(() => {
+    const cos = findFirstCos(octTree);
+    const codis = findOctNode(octTree, (node) => node.type === 'codis');
+    const crm = findOctNode(octTree, (node) => node.label.trim().toUpperCase() === 'CRM');
+    return {
+      cos_to_codis: codis?.frequencies || [],
+      cos_to_sectors: (cos?.children || [])
+        .filter((node) => node.type === 'sector' && node.label.trim().toUpperCase() !== 'CRM')
+        .map((node) => ({ name: node.label.trim(), frequencies: node.frequencies || [] })),
+      crm: crm?.frequencies || []
+    };
+  }, [octTree]);
   const useExtendedLayout = type === 'column' || type === 'site';
   const soiecLabel = useMemo(
     () => (useExtendedLayout ? 'SAOIECL' : 'SOIEC'),
@@ -494,8 +578,9 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
       return;
     }
 
-    setColumns(buildColumnsFromOrdre(ordre, useExtendedLayout));
-  }, [ordre, useExtendedLayout]);
+    assistanceRef.current = ordre?._assistance;
+    setColumns(buildColumnsFromOrdre(ordre, useExtendedLayout, type));
+  }, [ordre, type, useExtendedLayout]);
 
   // Notify parent of changes
   useEffect(() => {
@@ -524,6 +609,7 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
     const logistiqueItems = serializeSimpleItems(columns.L?.items);
     const ideeOrderByObjective: Record<string, number> = {};
     const ordreData: OrdreInitial = {
+      ...(assistanceRef.current ? { _assistance: assistanceRef.current } : {}),
       S: situationItems,
       ...(useExtendedLayout ? { A: anticipationItems } : {}),
       O: serializeSimpleItems(columns.O?.items),
@@ -564,6 +650,8 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
           moyen_supp: i.moyen_supp || '',
           details: i.details || '',
           color: i.color,
+          objective_id: i.objectiveId ?? undefined,
+          order_in_objective: i.orderInObjective,
           type: kind === 'separator' || kind === 'empty' ? kind : undefined
         };
       }) || [],
@@ -1009,8 +1097,46 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
     };
   }, [ideaNumberEditor, applyIdeaNumber]);
 
+  const applyProposal = (proposal: OrdreInitial, keepProposalVisible = false) => {
+    if (readOnly) return;
+    assistanceRef.current = proposal._assistance;
+    setColumns(buildColumnsFromOrdre(proposal, useExtendedLayout, type));
+    skipPropSyncRef.current = true;
+    if (!keepProposalVisible) setPendingProposal(null);
+  };
+
+  const applySectorsToOct = (proposal: OrdreInitial) => {
+    if (readOnly) return;
+    const sectors = proposal._assistance?.sector_proposals ?? [];
+    if (!sectors.length) return;
+    const added: string[] = [];
+    setOctTree((current) => {
+      const next = JSON.parse(JSON.stringify(current)) as OctTreeNode;
+      const cos = findFirstCos(next);
+      if (!cos) return current;
+      sectors.forEach((sector, index) => {
+        const exists = cos.children.some((node) => node.type === 'sector' && node.label.trim().toLowerCase() === sector.name.trim().toLowerCase());
+        if (exists) return;
+        cos.children.push({
+          id: createOctSectorId(),
+          type: 'sector',
+          label: sector.name,
+          frequencies: [],
+          chief: '',
+          notes: `Objectif ${sector.objective_id} — IDM : ${sector.maneuver_ids.join(', ')}`,
+          color: ITEM_COLORS[index % ITEM_COLORS.length],
+          children: []
+        });
+        added.push(sector.sector_id);
+      });
+      return next;
+    });
+    if (added.length) setAppliedSectorIds((current) => [...new Set([...current, ...added])]);
+  };
+
   const handleGenerateAI = async () => {
     if (readOnly) return;
+    const originalColumns = JSON.stringify(columns);
     const situationText = (columns.S?.items || [])
       .filter((item) => item.kind !== 'separator' && item.kind !== 'empty')
       .map((item) => item.content)
@@ -1022,14 +1148,29 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
       return;
     }
     setIsGeneratingAI(true);
+    setAiError(null);
+    setPendingProposal(null);
+    setAppliedSectorIds([]);
     try {
-      const meansText = means.length ? `Moyens disponibles: ${means.map(m => `${m.name} (${m.status})`).join(', ')}` : '';
+      const meansText = means.length ? `Moyens déclarés: ${means.map(m => `${m.name} (${m.status})`).join(', ')}. La présence sur place ne confirme pas la disponibilité pour une nouvelle mission.` : '';
       const response = await analyzeEmergency(
         situationText,
         type || 'group',
         {
-          dominante: dominante || 'Incendie',
-          extraContext: meansText
+          dominante,
+          secondaryRisks,
+          extraContext: meansText,
+          operational_function: activeOperationalContext.operationalFunction.trim() || undefined,
+          scope: activeOperationalContext.scope.trim() || undefined,
+          facts: activeOperationalContext.facts,
+          means_catalog: meansCatalog,
+          operator: { name: operatorName },
+          oct: octContext,
+          resources: means.map((mean, index) => ({
+            id: `mean-${index + 1}`,
+            label: mean.name,
+            status: mean.status === 'demande' ? 'requested' : activeOperationalContext.availableMeanIds.includes(`mean-${index + 1}`) ? 'available' : 'on_scene'
+          }))
         }
       );
 
@@ -1058,12 +1199,15 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
           console.error('[telemetry] Failed to log AI output', error);
         });
       }
-      setColumns(buildColumnsFromOrdre(parsed, useExtendedLayout));
-      skipPropSyncRef.current = true;
+      const hasExistingOrder = Object.values(latestColumnsRef.current).some(column => column.id !== 'S'
+        && column.items.some(item => item.kind !== 'separator' && item.kind !== 'empty'
+          && [item.content, item.mission, item.moyen].some(value => value?.trim())));
+      if (type === 'column' || type === 'site' || hasExistingOrder || JSON.stringify(latestColumnsRef.current) !== originalColumns) setPendingProposal(parsed);
+      else applyProposal(parsed);
     } catch (error) {
       console.error('Erreur génération IA:', error);
       const message = error instanceof Error ? error.message : 'Impossible de générer l’ordre via l’IA pour le moment.';
-      alert(message);
+      setAiError(message);
     } finally {
       setIsGeneratingAI(false);
     }
@@ -1239,10 +1383,11 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
             <div className="space-y-1">
               <div className={`text-sm font-semibold whitespace-pre-wrap ${resolvedMissionClass}`}>{missionValue}</div>
               <div className={`text-xs ${resolvedDetailClass}`}>
-                {item.moyen && <div>Moyen: {item.moyen}</div>}
+                {item.moyen && <div>Moyens affectés : {item.moyen}</div>}
                 {item.moyen_supp && item.moyen_supp.trim() && item.moyen_supp.trim().toLowerCase() !== 'renfort' && (
-                  <div>Renfort: {item.moyen_supp}</div>
+                  <div>Moyens nécessaires : {item.moyen_supp}</div>
                 )}
+                {item.details && <div className="mt-1 whitespace-pre-wrap">{item.details}</div>}
               </div>
             </div>
           ) : (
@@ -1333,6 +1478,42 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
 
   return (
     <div className="w-full h-full flex flex-col gap-4">
+      {!readOnly && <OperationalContextFields value={activeOperationalContext} onChange={setOperationalContext} means={means} risks={[dominante, ...secondaryRisks].filter((risk): risk is DominanteType => Boolean(risk))} disabled={isGeneratingAI} />}
+      {aiError && <p role="alert" className="whitespace-pre-line rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900">{aiError}</p>}
+      {pendingProposal && (
+        <section className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950" aria-label="Proposition en attente">
+          <p className="font-semibold">Une nouvelle proposition est prête. Votre ordre actuel est conservé.</p>
+          <details className="my-2"><summary>Examiner la proposition</summary>
+            <p className="mt-2 whitespace-pre-wrap">{generateOrdreInitialText(pendingProposal, { role: type === 'site' ? 'Chef de site' : type === 'column' ? 'Chef de colonne' : 'Chef de groupe' })}</p>
+          </details>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="rounded border border-amber-700 px-3 py-2" disabled={readOnly} onClick={() => applyProposal(pendingProposal, true)}>Appliquer la proposition à la place de l’ordre actuel</button>
+            {pendingProposal._assistance?.sector_proposals?.length ? (
+              <button
+                type="button"
+                className="rounded border border-amber-700 px-3 py-2"
+                disabled={readOnly || pendingProposal._assistance.sector_proposals.every((sector) => appliedSectorIds.includes(sector.sector_id))}
+                onClick={() => applySectorsToOct(pendingProposal)}
+              >
+                {pendingProposal._assistance.sector_proposals.every((sector) => appliedSectorIds.includes(sector.sector_id))
+                  ? 'Secteurs déjà appliqués à l’OCT'
+                  : 'Appliquer les secteurs à l’OCT'}
+              </button>
+            ) : null}
+            <button type="button" className="rounded border px-3 py-2" onClick={() => setPendingProposal(null)}>Conserver l’ordre actuel</button>
+          </div>
+        </section>
+      )}
+      {(pendingProposal?._assistance ?? assistanceRef.current) && (() => {
+        const assistance = pendingProposal?._assistance ?? assistanceRef.current!;
+        return <details className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+          <summary className="cursor-pointer font-semibold">Proposition IA à vérifier — réserves, hypothèses et sources</summary>
+          <p className="mt-2">La génération et l’application ne valent pas validation de l’ordre.</p>
+          {assistance.limitations?.length > 0 && <div className="mt-2"><strong>Réserves</strong><ul className="list-disc pl-5">{assistance.limitations.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+          {assistance.assumptions?.length > 0 && <div className="mt-2"><strong>Hypothèses à confirmer</strong><ul className="list-disc pl-5">{assistance.assumptions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+          {assistance.sources?.length > 0 && <div className="mt-2"><strong>Sources</strong><ul className="list-disc pl-5">{assistance.sources.map((source) => <li key={source.id}>{/^https?:\/\//.test(source.url) ? <a className="underline" href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : source.title} — {source.locator}</li>)}</ul></div>}
+        </details>;
+      })()}
       {/* Barre d'outils */}
       {!hideToolbar && (
         <div className="flex gap-3 p-2 bg-white/70 dark:bg-gray-900/50 rounded-lg border border-slate-200/80 dark:border-white/5 backdrop-blur-md shadow-sm dark:shadow-none">
@@ -1404,6 +1585,11 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
                 <span className="text-xs text-slate-500 dark:text-white/60">{col.items.length}</span>
               </div>
               <div className="p-3 flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2 min-h-0">
+                {col.guidance && (
+                  <p className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
+                    {col.guidance}
+                  </p>
+                )}
                 {(() => {
                   if (col.id === 'O') {
                     let objectiveIndex = 0;
@@ -1557,7 +1743,8 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
                     />
                     {suggestions.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-2">
-                        {suggestions.map((s, idx) => (
+                        <p className="w-full text-xs text-gray-300">Suggestions documentaires à adapter</p>
+                      {suggestions.map((s, idx) => (
                           <button
                             key={idx}
                             type="button"
@@ -1677,6 +1864,7 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
                   </div>
                   {suggestions.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-2">
+                      <p className="w-full text-xs text-gray-300">Suggestions documentaires à adapter</p>
                       {suggestions.map((s, idx) => (
                         <button
                           key={idx}
@@ -1736,6 +1924,7 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
                   </div>
                   {suggestions.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-2">
+                      <p className="w-full text-xs text-gray-300">Suggestions documentaires à adapter</p>
                       {suggestions.map((s, idx) => (
                         <button
                           key={idx}
@@ -1785,6 +1974,11 @@ const OrdreInitialView: React.FC<OrdreInitialViewProps> = ({
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
               Colonne : {columns[addModal.colId]?.title || addModal.colId}
             </p>
+            {columns[addModal.colId]?.guidance && (
+              <p className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
+                {columns[addModal.colId].guidance}
+              </p>
+            )}
             <div className="grid gap-2">
               <button
                 type="button"

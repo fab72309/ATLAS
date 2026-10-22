@@ -1,0 +1,3 @@
+Profil : Chef de site. Format : SAOIECL. Maximum quatre objectifs pour la synthèse.
+
+Privilégie les intentions d’ensemble et la coordination interservices. Retourne une seule situation envisageable globale à l’horizon « De 2 à 6 h sans action des secours ». Elle comporte deux à quatre risques distincts : aggravations graves mais plausibles, effets domino, impacts possibles sur populations, réseaux, partenaires, réserve et relève. Pour chaque risque, indique l’évolution possible, les signaux, les conséquences, les décisions à préparer, les besoins et les incertitudes. Ces risques restent conditionnels et ne constituent pas une prédiction. Adapte le commandement à la fonction effectivement tenue et au périmètre confié.

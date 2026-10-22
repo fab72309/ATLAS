@@ -21,7 +21,7 @@ const Home = () => {
       eyebrow: 'Message',
       description: 'Préparer les échanges sans perdre le fil tactique.',
       icon: <Radio className="h-9 w-9 glossy-blue-icon" />,
-      action: () => navigate('/command-type/communication'),
+      action: () => navigate('/communication'),
       ariaLabel: 'Ouvrir communication OPS',
     },
     {

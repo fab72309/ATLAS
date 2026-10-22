@@ -169,6 +169,7 @@ const buildOrdreFromSoiec = (record: Record<string, unknown>): OrdreInitial => {
     const logistique = record.logistique ?? record.L;
 
     return {
+        _assistance: record._assistance as OrdreInitial['_assistance'],
         S: situation,
         O: normalizeSimpleSectionItems(objectifs),
         I: normalizeIdeeManoeuvre(ideeManoeuvre),
@@ -353,6 +354,7 @@ export const parseOrdreInitial = (jsonString: string): OrdreInitial => {
         // Fusion avec les données parsées
         return {
             ...defaultOrdre,
+            ...(parsed._assistance ? { _assistance: parsed._assistance } : {}),
             ...(analyseTactique ? { _analyse_tactique: analyseTactique } : {}),
             ...(colors ? { _colors: colors } : {}),
             S: typeof normalized.S === 'string' ? normalized.S : normalizeSimpleSectionItems(normalized.S),
@@ -465,7 +467,7 @@ export const generateOrdreInitialText = (
         text += `${ordre.E}\n\n`;
     }
 
-    text += "C – COMMANDEMENT\n";
+    text += "\nC – COMMANDEMENT\n";
     text += `${commandementText}\n`;
 
     if (includeLogistique) {

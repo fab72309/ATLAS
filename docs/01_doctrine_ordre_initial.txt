@@ -1,7 +1,13 @@
+DOCUMENT HISTORIQUE DÉPRÉCIÉ — 20 septembre 2026
+Ne pas utiliser comme référentiel automatique de génération.
+Référentiel canonique : supabase/functions/analyze/knowledge.json
+Périmètre, sources et limites : docs/operational-knowledge.md
+Le contenu historique ci-dessous est conservé sans modification.
+
 DOCTRINE ORDRE INITIAL - RAISONNEMENT TACTIQUE ET FORMULATIONS
 
 But de ce document
-- Fournir des formulations doctrinales pour construire S, O, I et C dans un ordre initial SOIEC.
+- Fournir des formulations doctrinales pour construire S, O, I,E et C dans un ordre initial SOIEC.
 - Aider a raisonner selon Source -> Flux -> Cibles.
 - Prioriser les formulations tactiques reutilisables par type de risque.
 

@@ -1125,6 +1125,7 @@ const DictationInput = () => {
             onChange={setOrdreData}
             hideToolbar={true}
             dominante={selectedRisks[0]}
+            secondaryRisks={selectedRisks.slice(1)}
             means={selectedMeans}
             type={type as 'group' | 'column' | 'site' | 'communication'}
             boardRef={boardRef}
@@ -2424,7 +2425,7 @@ const DictationInput = () => {
 
       const messageAmbiance = latestValidatedAmbiance ?? ambianceMessage;
       const messageCompteRendu = latestValidatedCompteRendu ?? compteRenduMessage;
-      const dominante = selectedRisks.length > 0 ? selectedRisks[0] : 'Incendie';
+      const dominante = selectedRisks[0];
 
       if (type === 'communication') {
         const situationText = getSimpleSectionText(ordreData.S);
@@ -3065,6 +3066,7 @@ const DictationInput = () => {
                       onChange={setOrdreConduite}
                       hideToolbar={true}
                       dominante={conduiteSelectedRisks[0] || selectedRisks[0]}
+                      secondaryRisks={(conduiteSelectedRisks.length ? conduiteSelectedRisks : selectedRisks).slice(1)}
                       means={selectedMeans}
                       type={type as 'group' | 'column' | 'site' | 'communication'}
                       aiGenerateLabel="Générer ordre de conduite avec l'IA"

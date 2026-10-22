@@ -1,3 +1,9 @@
+DOCUMENT HISTORIQUE DÉPRÉCIÉ — 20 septembre 2026
+Ne pas utiliser comme référentiel automatique de génération.
+Référentiel canonique : supabase/functions/analyze/knowledge.json
+Périmètre, sources et limites : docs/operational-knowledge.md
+Le contenu historique ci-dessous est conservé sans modification.
+
 DOCTRINE MOYENS - ENGINS, GROUPES CONSTITUES ET CAPACITES
 
 But de ce document

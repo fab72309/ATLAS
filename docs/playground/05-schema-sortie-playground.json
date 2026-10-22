@@ -1,0 +1,52 @@
+{
+  "name": "atlas_ordre_initial_colonne",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "enum": ["proposal", "clarification", "unable"] },
+      "question": { "type": "string" },
+      "limitations": { "type": "array", "items": { "type": "string" } },
+      "assumptions": { "type": "array", "items": { "type": "string" } },
+      "anticipation": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "horizon": { "type": "string", "enum": ["Environ 2 h sans action des secours"] },
+            "scenario": { "type": "string" },
+            "signals": { "type": "array", "items": { "type": "string" } },
+            "consequences": { "type": "array", "items": { "type": "string" } },
+            "decisions": { "type": "array", "items": { "type": "string" } },
+            "resources": { "type": "array", "items": { "type": "string" } },
+            "uncertainties": { "type": "array", "items": { "type": "string" } },
+            "source_refs": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["id", "horizon", "scenario", "signals", "consequences", "decisions", "resources", "uncertainties", "source_refs"],
+          "additionalProperties": false
+        }
+      },
+      "order": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "S": { "type": "string" },
+              "O": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "content": { "type": "string" }, "example_refs": { "type": "array", "items": { "type": "string" } } }, "required": ["id", "content", "example_refs"], "additionalProperties": false } },
+              "I": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "objective_id": { "type": "string" }, "content": { "type": "string" }, "example_refs": { "type": "array", "items": { "type": "string" } } }, "required": ["id", "objective_id", "content", "example_refs"], "additionalProperties": false } },
+              "E": { "type": "array", "items": { "type": "object", "properties": { "sector_id": { "type": "string" }, "name": { "type": "string" }, "objective_id": { "type": "string" }, "maneuver_ids": { "type": "array", "items": { "type": "string" } }, "assigned_resource_ids": { "type": "array", "items": { "type": "string" } }, "required_means": { "type": "array", "items": { "type": "string" } }, "details": { "type": "string" } }, "required": ["sector_id", "name", "objective_id", "maneuver_ids", "assigned_resource_ids", "required_means", "details"], "additionalProperties": false } },
+              "C": { "type": "string" },
+              "L": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["S", "O", "I", "E", "C", "L"],
+            "additionalProperties": false
+          },
+          { "type": "null" }
+        ]
+      }
+    },
+    "required": ["status", "question", "limitations", "assumptions", "anticipation", "order"],
+    "additionalProperties": false
+  }
+}

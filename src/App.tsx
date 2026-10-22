@@ -21,6 +21,7 @@ import SupabaseDev from './pages/SupabaseDev';
 
 const DictationInput = React.lazy(() => import('./pages/DictationInput'));
 const SitacMap = React.lazy(() => import('./pages/SitacMap'));
+const CommunicationOps = React.lazy(() => import('./pages/CommunicationOps'));
 
 function App() {
   React.useEffect(() => {
@@ -52,6 +53,16 @@ function App() {
             )}
 
             <Route path="functions" element={<OperationalFunctions />} />
+            <Route
+              path="communication"
+              element={(
+                <React.Suspense fallback={null}>
+                  <CommunicationOps />
+                </React.Suspense>
+              )}
+            />
+            {/* Keep previous shortcuts and bookmarks on the dedicated module. */}
+            <Route path="command-type/communication" element={<Navigate to="/communication" replace />} />
             <Route path="command-type/:type" element={<CommandTypeChoice />} />
             <Route path="situation/:type/ai" element={<SituationInput />} />
             <Route
