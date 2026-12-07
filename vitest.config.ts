@@ -8,7 +8,7 @@ export default defineConfig({
     globals: true,
     pool: 'forks',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['src/**/*.{test,spec}.{ts,tsx,mjs}'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

@@ -1,10 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Clock, Filter, MapPin, Plus, Trash2, X } from 'lucide-react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperInstance } from 'swiper';
-import { Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Clock, Filter, MapPin, Plus, Search, Trash2, X } from 'lucide-react';
 import { useSessionSettings } from '../utils/sessionSettings';
 import { OctColor, OctTreeNode, useOctTree } from '../utils/octTreeStore';
 import { readUserScopedJSON, writeUserScopedJSON } from '../utils/userStorage';
@@ -147,7 +142,6 @@ const meanExistsInTree = (node: OctTreeNode, meanRef: string): boolean => {
 const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, onClose, selected, onChange }) => {
   const { tree: octTree, setTree: setOctTree } = useOctTree();
   const { settings } = useSessionSettings();
-  const [assignSelection, setAssignSelection] = React.useState<Record<string, string>>({});
   const [sectorDrafts, setSectorDrafts] = React.useState<Record<string, string>>({});
   const [subsectorOpen, setSubsectorOpen] = React.useState<Record<string, boolean>>({});
   const [selectionFilters, setSelectionFilters] = React.useState({
@@ -156,9 +150,23 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
     toAssign: false,
     assigned: false
   });
-  const [collapsedCategories, setCollapsedCategories] = React.useState<Record<string, boolean>>({});
-  const mobileSwiperRef = React.useRef<SwiperInstance | null>(null);
-  const [mobileSlideIndex, setMobileSlideIndex] = React.useState(0);
+  const [catalogueCategory, setCatalogueCategory] = React.useState('all');
+  const [newMeanStatus, setNewMeanStatus] = React.useState<MeanItem['status']>('sur_place');
+  const [lastAdded, setLastAdded] = React.useState('');
+  const [returnToAssignment, setReturnToAssignment] = React.useState(false);
+  const [activeManager, setActiveManager] = React.useState<'catalogue' | 'sectors' | 'assignment' | null>(null);
+  const [catalogueSearch, setCatalogueSearch] = React.useState('');
+  const [assignmentIds, setAssignmentIds] = React.useState<string[]>([]);
+  const [assignmentTarget, setAssignmentTarget] = React.useState('');
+  const [groupBySector, setGroupBySector] = React.useState(false);
+  const managerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!activeManager) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    managerRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    return () => previousFocus?.focus();
+  }, [activeManager]);
   const [isFilterOpen, setIsFilterOpen] = React.useState(false);
   const [openInfoCard, setOpenInfoCard] = React.useState<{
     id: string;
@@ -204,10 +212,6 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
       );
     });
   }, [hasActiveFilters, selected, selectionFilters, octTree]);
-
-  const toggleCategory = React.useCallback((key: string) => {
-    setCollapsedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
-  }, []);
 
   React.useEffect(() => {
     const needsIds = selected.some((s) => !s.id);
@@ -262,11 +266,13 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
     const grouped: Record<string, typeof meansList> = {};
     meansList.forEach((item) => {
       if (!item.name) return;
+      const query = catalogueSearch.trim().toLocaleLowerCase('fr');
+      if (query && !`${item.name} ${item.fullName || ''}`.toLocaleLowerCase('fr').includes(query)) return;
       if (!grouped[item.category]) grouped[item.category] = [];
       grouped[item.category].push(item);
     });
     return grouped;
-  }, [meansList]);
+  }, [meansList, catalogueSearch]);
 
   const getDefaultFrequencies = React.useCallback(
     (type: 'sector' | 'subsector' | 'engine') => {
@@ -299,15 +305,6 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
     return nodes;
   }, [sectors, sectorDrafts]);
 
-  React.useEffect(() => {
-    const swiper = mobileSwiperRef.current;
-    if (!swiper) return undefined;
-    const frame = window.requestAnimationFrame(() => {
-      swiper.update();
-      swiper.updateAutoHeight(0);
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [collapsedCategories, meansList.length, sectors.length, selected.length, subsectorOpen]);
 
   React.useEffect(() => {
     setSectorDrafts((prev) => {
@@ -383,9 +380,9 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
     });
   };
 
-  const handleAssignMean = (mean: MeanItem) => {
+  const handleAssignMean = (mean: MeanItem, destinationId?: string) => {
     if (!octTree || !assignableNodes.length) return;
-    const targetId = assignSelection[mean.id] || assignableNodes[0].id;
+    const targetId = destinationId || assignableNodes[0].id;
     const targetNode = findNodeById(octTree, targetId);
     if (!targetNode || (targetNode.type !== 'sector' && targetNode.type !== 'subsector')) return;
     updateOctTree((tree) => {
@@ -409,8 +406,9 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
   };
 
   const addMean = (item: { name: string; category?: string }) => {
-    const next: MeanItem = { id: generateMeanId(), name: item.name, status: 'sur_place', category: item.category };
+    const next: MeanItem = { id: generateMeanId(), name: item.name, status: newMeanStatus, category: item.category };
     onChange([...selected, next]);
+    setLastAdded(item.name);
   };
 
   const remove = (id: string) => {
@@ -419,12 +417,7 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
     if (octTree) {
       setOctTree((tree) => removeMeanByRef(tree, id));
     }
-    setAssignSelection((prev) => {
-      if (!(id in prev)) return prev;
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
+
   };
 
   const toggleStatus = (id: string) => {
@@ -439,156 +432,128 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
 
   if (!isOpen && !inline) return null;
 
+  const assignedLocation = (mean: MeanItem) => {
+    if (!octTree) return null;
+    const visit = (node: OctTreeNode, location: string | null): string | null => {
+      const next = node.type === 'sector' || node.type === 'subsector'
+        ? (location && node.type === 'subsector' ? `${location} / ${node.label}` : node.label)
+        : location;
+      if (node.meanSource === 'means' && node.meanRef === mean.id) return next || 'Organigramme';
+      for (const child of node.children) {
+        const found = visit(child, next);
+        if (found) return found;
+      }
+      return null;
+    };
+    return visit(octTree, null);
+  };
+  const openAssignment = (ids: string[] = []) => {
+    setReturnToAssignment(false);
+    setAssignmentIds(ids);
+    setAssignmentTarget('');
+    setActiveManager('assignment');
+  };
+  const requestedCount = selected.filter((mean) => mean.status === 'demande').length;
+  const unassignedCount = selected.filter((mean) => !octTree || !meanExistsInTree(octTree, mean.id)).length;
+  const groups = new Map<string, MeanItem[]>();
+  filteredSelected.forEach((mean) => {
+    const key = groupBySector ? assignedLocation(mean) || 'À affecter' : 'Tous les moyens';
+    groups.set(key, [...(groups.get(key) || []), mean]);
+  });
+
+  const filterPanel = isFilterOpen ? (
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/5" aria-label="Filtres des moyens">
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        {([
+          ['requested', 'Demandés'], ['onSite', 'Sur place'], ['toAssign', 'À affecter'], ['assigned', 'Affectés']
+        ] as const).map(([key, label]) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-gray-200"><input type="checkbox" checked={selectionFilters[key]} onChange={() => setSelectionFilters((prev) => ({ ...prev, [key]: !prev[key] }))} className="h-4 w-4 accent-blue-600" />{label}</label>)}
+      </div>
+      <div className="flex items-center justify-between">
+        <button type="button" onClick={resetSelectionFilters} className="min-h-11 text-xs text-blue-700 dark:text-blue-300">Afficher tous les moyens</button>
+        <button type="button" onClick={() => setIsFilterOpen(false)} className="min-h-11 px-2 text-xs text-slate-500 dark:text-gray-400">Masquer les filtres</button>
+      </div>
+    </div>
+  ) : null;
+
   const selectionPanel = (
-    <div className="w-full min-w-0 overflow-y-auto rounded-3xl border border-slate-200/80 bg-white/88 p-4 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.28)] sm:p-5 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-sm font-semibold text-slate-800 dark:text-gray-200">Sélection</h4>
-              <button
-                onClick={() => setIsFilterOpen(true)}
-                className="text-[11px] px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-slate-900 hover:border-slate-300 dark:bg-white/5 dark:border-white/10 dark:text-gray-200 transition flex items-center gap-1"
-              >
-                <Filter className="w-3 h-3" />
-                Filtrer
-                {hasActiveFilters && (
-                  <span className="ml-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full text-[10px] bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">
-                    {activeFiltersCount}
-                  </span>
-                )}
-              </button>
-            </div>
-            {selected.length === 0 && <div className="pt-2 text-sm text-slate-500 dark:text-gray-500">Aucun moyen sélectionné.</div>}
-            <div className="space-y-3 pt-3">
-              {filteredSelected.length === 0 && selected.length > 0 && (
-                <div className="text-slate-500 dark:text-gray-500 text-sm">Aucun moyen pour ces filtres.</div>
-              )}
-              {filteredSelected.map((s) => {
-                const colorMeta = (s.category ? categories.find((category) => category.key === s.category) : undefined) || {
-                  statusClass: 'outline-slate-300',
-                  color: 'border-slate-200 bg-white text-slate-700 dark:border-white/20 dark:bg-white/5 dark:text-white',
-                  fill: 'bg-slate-50/80 dark:bg-white/5',
-                  dashedClass: 'border-yellow-300/70 dark:border-yellow-400/80'
-                };
-                const isRequested = s.status === 'demande';
-                const alreadyInOct = octTree ? meanExistsInTree(octTree, s.id) : false;
-                const isAssigned = alreadyInOct;
-                const statusBorderClass = isRequested
-                  ? `border-dashed ${colorMeta.dashedClass || 'border-slate-300/70 dark:border-slate-400/80'}`
-                  : 'border-solid';
-                return (
-                  <div
-                    key={s.id}
-                    className={`space-y-2 rounded-2xl border border-solid p-3 ${colorMeta.color || 'border-slate-200'} ${colorMeta.fill || 'bg-slate-50/80'} shadow-sm`}
-                  >
-                    <div className="space-y-2">
-                      <div className={`inline-flex w-fit max-w-full items-center rounded-lg border px-3 py-2 text-sm font-semibold leading-tight ${statusBorderClass} ${colorMeta.color || 'border-slate-200 bg-white text-slate-700 dark:border-white/20 dark:bg-white/5 dark:text-white'}`}>
-                        {s.name}
-                      </div>
-                      <div className="grid w-full grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-                        <div className="relative min-w-0 w-full">
-                          <select
-                            value={assignSelection[s.id] || assignableNodes[0]?.id || ''}
-                            onChange={(e) => setAssignSelection((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                            className="h-9 w-full rounded-lg border border-solid border-slate-200 bg-white px-3 text-sm text-slate-700 transition focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200/80 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:focus:border-white/20 dark:focus:ring-white/20 dark:disabled:bg-white/[0.03] dark:disabled:text-gray-500"
-                            disabled={!assignableNodes.length}
-                            aria-label={`Secteur d'affectation de ${s.name}`}
-                          >
-                            {!assignableNodes.length && <option value="">Aucun secteur disponible</option>}
-                            {assignableNodes.map((node) => (
-                              <option key={node.id} value={node.id}>{node.label}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleAssignMean(s)}
-                          disabled={!assignableNodes.length || isAssigned || alreadyInOct}
-                          className={`inline-flex h-9 min-w-20 items-center justify-center whitespace-nowrap rounded-lg border px-2.5 text-xs font-semibold text-white transition ${
-                            isAssigned
-                              ? 'bg-blue-600 border-blue-300/70 text-blue-50'
-                              : 'bg-amber-500 border-amber-300/70 text-amber-50 hover:bg-amber-400'
-                          } ${(!assignableNodes.length || alreadyInOct) ? 'opacity-60 cursor-not-allowed' : ''}`}
-                        >
-                          {isAssigned ? 'Affecté' : 'À affecter'}
-                        </button>
-                        <div
-                          className="inline-flex w-fit items-center gap-2 rounded-md border border-slate-200 bg-white px-2 py-1 dark:border-white/10 dark:bg-white/5"
-                          role="radiogroup"
-                          aria-label={`Statut de ${s.name}`}
-                        >
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={!isRequested}
-                            onClick={() => {
-                              if (isRequested) toggleStatus(s.id);
-                            }}
-                            className={`inline-flex items-center gap-2 rounded-md px-2 py-1 text-[12px] font-medium transition ${
-                              !isRequested
-                                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30'
-                                : 'text-slate-600 hover:bg-slate-50 dark:text-gray-300 dark:hover:bg-white/5'
-                            }`}
-                          >
-                            <span
-                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                                !isRequested
-                                  ? 'border-emerald-600 dark:border-emerald-400'
-                                  : 'border-slate-300 dark:border-white/20'
-                              }`}
-                            >
-                              {!isRequested && <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />}
-                            </span>
-                            Sur place
-                          </button>
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={isRequested}
-                            onClick={() => {
-                              if (!isRequested) toggleStatus(s.id);
-                            }}
-                            className={`inline-flex items-center gap-2 rounded-md px-2 py-1 text-[12px] font-medium transition ${
-                              isRequested
-                                ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30'
-                                : 'text-slate-600 hover:bg-slate-50 dark:text-gray-300 dark:hover:bg-white/5'
-                            }`}
-                          >
-                            <span
-                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                                isRequested
-                                  ? 'border-amber-600 dark:border-amber-400'
-                                  : 'border-slate-300 dark:border-white/20'
-                              }`}
-                            >
-                              {isRequested && <span className="h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400" />}
-                            </span>
-                            Demandé
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => remove(s.id)}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-red-600 transition hover:border-red-200 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200/70 dark:border-white/10 dark:bg-white/5 dark:text-red-300 dark:hover:border-red-400/30 dark:hover:bg-red-500/20 dark:focus:ring-red-500/30"
-                          title="Retirer"
-                          aria-label={`Retirer ${s.name}`}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
+    <section className="space-y-4" aria-label="Moyens sélectionnés">
+      {selected.length > 0 && <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-slate-600 dark:text-gray-300">
+          <strong className="text-slate-900 dark:text-white">{selected.length} moyens</strong>
+          {' · '}{selected.length - requestedCount} sur place{' · '}{requestedCount} demandés
+          {unassignedCount > 0 && <span className="text-amber-700 dark:text-amber-300">{' · '}{unassignedCount} à affecter</span>}
+        </p>
+        <button type="button" aria-expanded={isFilterOpen} onClick={() => setIsFilterOpen((prev) => !prev)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm text-slate-700 dark:border-white/15 dark:text-gray-200">
+          <Filter className="h-4 w-4" /> Filtrer {hasActiveFilters && `(${activeFiltersCount})`}
+        </button>
+      </div>
+      <div className="flex flex-wrap items-center gap-2" aria-label="Filtres rapides">
+        {[
+          { label: 'Tous', key: null },
+          { label: 'Sur place', key: 'onSite' },
+          { label: 'Demandés', key: 'requested' },
+          { label: 'À affecter', key: 'toAssign' }
+        ].map(({ label, key }) => {
+          const active = key === null ? !hasActiveFilters : selectionFilters[key as keyof typeof selectionFilters];
+          return <button key={label} type="button" aria-pressed={active} onClick={() => setSelectionFilters({ requested: key === 'requested', onSite: key === 'onSite', toAssign: key === 'toAssign', assigned: false })} className={`min-h-11 rounded-full px-4 text-sm font-medium transition ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-gray-300 dark:hover:bg-white/10'}`}>{label}</button>;
+        })}
+      </div>
+      {filterPanel}
+      </>}
+      {selected.length === 0 && (
+        <div className="px-3 py-8 text-center">
+          <p className="font-semibold text-slate-900 dark:text-white">Aucun moyen sélectionné</p>
+          <p className="mt-2 text-sm text-slate-500 dark:text-gray-400">Ouvrez le catalogue, puis touchez les engins à ajouter.</p>
+
+        </div>
+      )}
+      {filteredSelected.length === 0 && selected.length > 0 && <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500 dark:bg-white/5 dark:text-gray-400">Aucun moyen pour ces filtres. <button type="button" onClick={resetSelectionFilters} className="min-h-11 font-medium text-blue-600 dark:text-blue-400">Afficher tous les moyens</button></p>}
+      {Array.from(groups, ([label, means]) => (
+        <div key={label} className="space-y-3">
+          {groupBySector && <h4 className="pt-2 text-sm font-semibold text-slate-700 dark:text-gray-200">{label} <span className="text-slate-400">({means.length})</span></h4>}
+          <div className="grid gap-2">
+            {means.map((mean) => {
+              const location = assignedLocation(mean);
+              const requested = mean.status === 'demande';
+              const category = categories.find((item) => item.key === mean.category);
+              return (
+                <article key={mean.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h4 className="break-words text-base font-semibold text-slate-900 dark:text-white">{mean.name}</h4>
+                      {category && <p className="mt-1 text-xs text-slate-500 dark:text-gray-400">{category.label}</p>}
                     </div>
+                    <button type="button" onClick={() => remove(mean.id)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-300" aria-label={`Retirer ${mean.name}`}><Trash2 className="h-4 w-4" /></button>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onClick={() => toggleStatus(mean.id)} title="Changer le statut" aria-label={`${mean.name} : ${requested ? 'Demandé' : 'Sur place'}. Changer le statut`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium ${requested ? 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300'}`}>
+                      {requested ? <Clock className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}{requested ? 'Demandé' : 'Sur place'}
+                    </button>
+                    {location ? <span className="inline-flex min-w-0 items-center gap-2 text-sm text-slate-600 dark:text-gray-300"><MapPin className="h-4 w-4 shrink-0" /><span className="break-words">{location}</span></span> : <div className="min-w-0 flex-1 sm:max-w-xs">
+                        {assignableNodes.length > 0 ? <select value="" onChange={(event) => { if (event.target.value) handleAssignMean(mean, event.target.value); }} aria-label={`Affecter ${mean.name} à un secteur`} className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-blue-700 dark:border-white/15 dark:bg-[#151b27] dark:text-blue-300">
+                          <option value="" disabled>Affecter à un secteur…</option>
+                          {assignableNodes.map((node) => <option key={node.id} value={node.id}>{node.label}</option>)}
+                        </select> : <button type="button" onClick={() => setActiveManager('sectors')} className="min-h-11 text-sm font-medium text-blue-700 dark:text-blue-300">Créer un secteur pour affecter</button>}
+                      </div>}
+                  </div>
+                </article>
+              );
+            })}
           </div>
+        </div>
+      ))}
+      {selected.length > 0 && <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-slate-200 pt-3 text-sm text-slate-600 dark:border-white/10 dark:text-gray-300"><input type="checkbox" checked={groupBySector} onChange={(event) => setGroupBySector(event.target.checked)} className="h-4 w-4 accent-blue-600" /> Regrouper par secteur</label>}
+    </section>
   );
 
   const sectorsPanel = (
-    <div className="w-full min-w-0 overflow-y-auto rounded-3xl border border-slate-200/80 bg-white/88 p-4 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.28)] sm:p-5 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
+    <div className="w-full min-w-0 space-y-3">
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-semibold text-slate-800 dark:text-gray-200">Secteurs</h4>
               <button
                 onClick={handleAddSector}
-                className="flex items-center gap-1 rounded-md border border-blue-400/40 bg-blue-600 px-2 py-1 text-[11px] text-white transition hover:bg-blue-500"
+                className="flex min-h-11 items-center gap-1 rounded-lg border border-blue-400/40 bg-blue-600 px-3 py-2 text-sm text-white transition hover:bg-blue-500"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Secteur
@@ -616,7 +581,7 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
                             setSectorDrafts((prev) => ({ ...prev, [sector.id]: value }));
                             setSectorValidated((prev) => ({ ...prev, [sector.id]: false }));
                           }}
-                          className={`w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 pr-8 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200/80 dark:border-white/10 dark:bg-white/5 dark:focus:ring-white/20 ${
+                          className={`min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 pr-8 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200/80 dark:border-white/10 dark:bg-white/5 dark:focus:ring-white/20 ${
                             DEFAULT_SECTOR_LABELS.includes((sectorDrafts[sector.id] ?? sector.label ?? '').toUpperCase())
                               ? 'text-slate-400 dark:text-white/60'
                               : 'text-slate-700 dark:text-white'
@@ -634,7 +599,7 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
                           setSectorDrafts((prev) => ({ ...prev, [sector.id]: label }));
                           setSectorValidated((prev) => ({ ...prev, [sector.id]: true }));
                         }}
-                        className="whitespace-nowrap rounded-md border border-blue-400/40 bg-blue-600 px-2.5 py-1.5 text-[11px] text-white transition hover:bg-blue-500"
+                        className="min-h-11 whitespace-nowrap rounded-lg border border-blue-400/40 bg-blue-600 px-3 py-2 text-xs text-white transition hover:bg-blue-500"
                       >
                         {sectorValidated[sector.id] ? 'Mettre à jour' : 'Valider'}
                       </button>
@@ -699,264 +664,116 @@ const MeansModal: React.FC<MeansModalProps> = ({ isOpen = true, inline = false, 
   );
 
   const recueilPanel = (
-    <div className="w-full min-w-0 overflow-visible rounded-3xl border border-slate-200/80 bg-white/88 p-4 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.28)] sm:overflow-y-auto sm:p-5 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
-          <div className="flex items-center justify-between gap-2">
-            <h4 className="text-sm font-semibold text-slate-800 dark:text-gray-200">Recueil des moyens</h4>
-            <span className="text-[11px] text-slate-500 dark:text-gray-400">{meansList.length} disponibles</span>
+    <div className="space-y-4">
+      <div className="sticky top-0 z-10 space-y-3 bg-white pb-3 dark:bg-[#0f121a]">
+        <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-white/15">
+          <Search className="h-4 w-4 text-slate-400" />
+          <input value={catalogueSearch} onChange={(event) => setCatalogueSearch(event.target.value)} placeholder="FPT, VSAV, groupe…" aria-label="Rechercher un moyen" className="min-h-12 w-full bg-transparent text-sm text-slate-900 outline-none dark:text-white" />
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <label className="min-w-0 flex-1">
+            <span className="sr-only">Catégorie du catalogue</span>
+            <select value={catalogueCategory} onChange={(event) => setCatalogueCategory(event.target.value)} className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm text-slate-700 dark:border-white/15 dark:bg-[#151b27] dark:text-gray-200">
+              <option value="all">Toutes les catégories</option>
+              {categories.map((category) => <option key={category.key} value={category.key}>{category.label}</option>)}
+            </select>
+          </label>
+          <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-white/5" role="group" aria-label="Statut des nouveaux moyens">
+            {(['sur_place', 'demande'] as const).map((status) => <button key={status} type="button" aria-pressed={newMeanStatus === status} onClick={() => setNewMeanStatus(status)} className={`min-h-9 rounded-md px-3 text-xs font-medium ${newMeanStatus === status ? 'bg-white text-blue-700 shadow-sm dark:bg-white/10 dark:text-blue-300' : 'text-slate-500 dark:text-gray-400'}`}>{status === 'sur_place' ? 'Sur place' : 'Demandé'}</button>)}
           </div>
-          <div className="space-y-5 pt-4">
-          {categories.map(({ key: catKey, ...meta }) => {
-            const moyens = meansByCategory[catKey] || [];
-            if (!moyens.length) return null;
-            const isCollapsed = collapsedCategories[catKey] ?? true;
-            return (
-              <div key={catKey} className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => toggleCategory(catKey)}
-                  className={`mb-1 flex w-full min-h-10 items-center justify-start gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-semibold leading-5 transition hover:opacity-90 sm:inline-flex sm:min-h-0 sm:w-fit sm:justify-center sm:rounded sm:px-2 sm:py-1 sm:text-[11px] sm:leading-normal ${meta.color}`}
-                  aria-expanded={!isCollapsed}
-                >
-                  <ChevronDown className={`pointer-events-none h-3.5 w-3.5 transition-transform ${isCollapsed ? '-rotate-90' : 'rotate-0'}`} />
-                  <span className="pointer-events-none">{meta.label}</span>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-gray-400">Un appui ajoute un moyen. Touchez à nouveau pour en ajouter un autre.</p>
+      </div>
+      {!categories.some((category) => (catalogueCategory === 'all' || catalogueCategory === category.key) && meansByCategory[category.key]?.length) && <p className="py-6 text-center text-sm text-slate-500 dark:text-gray-400">Aucun moyen trouvé.</p>}
+      {categories.filter((category) => catalogueCategory === 'all' || category.key === catalogueCategory).map((category) => {
+        const means = meansByCategory[category.key] || [];
+        if (!means.length) return null;
+        return <section key={category.key} className="space-y-2">
+          <h4 className="text-xs font-semibold text-slate-500 dark:text-gray-400">{category.label}</h4>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {means.map((mean) => {
+              const count = selected.filter((item) => item.name === mean.name && item.category === category.key).length;
+              const infoId = `${category.key}:${mean.name}`;
+              const expanded = openInfoCard?.id === infoId;
+              return <div key={infoId} className="min-w-0 rounded-xl border border-slate-200 dark:border-white/10">
+                <button type="button" onClick={() => addMean({ name: mean.name, category: category.key })} aria-label={`Ajouter ${mean.name}`} className={`flex min-h-16 w-full items-center justify-between gap-2 rounded-t-xl px-3 py-3 text-left transition hover:bg-blue-50 dark:hover:bg-blue-500/10 ${count ? 'bg-blue-50/60 dark:bg-blue-500/10' : ''}`}>
+                  <span className="min-w-0 break-words text-sm font-semibold text-slate-900 dark:text-white">{mean.name}<span className="mt-1 block text-[11px] font-normal text-slate-500 dark:text-gray-400">{mean.isGroup ? 'Groupe constitué' : category.key === 'exterieurs' ? 'Partenaire' : 'Moyen'}{count > 0 && ` · ${count} ajouté${count > 1 ? 's' : ''}`}</span></span>
+                  <Plus className="h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
                 </button>
-                {!isCollapsed && (() => {
-                  const standalone = moyens.filter((item) => !item.isGroup);
-                  const groups = moyens.filter((item) => item.isGroup);
-                  const sections = [
-                    { id: 'standalone', label: 'Moyens seuls', items: standalone },
-                    { id: 'groups', label: 'Groupes constitués', items: groups }
-                  ].filter((section) => section.items.length > 0);
-
-                  return sections.map((section) => (
-                    <div key={`${catKey}-${section.id}`} className="space-y-2">
-                      {sections.length > 1 && (
-                        <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-gray-400">
-                          {section.label}
-                        </div>
-                      )}
-                      <div className="flex flex-wrap items-start gap-2">
-                        {section.items.map((m) => {
-                          const title = m.name;
-                          const already = selected.find((s) => s.name === title);
-                          const isRequested = already?.status === 'demande';
-                          const statusBorderClass = isRequested
-                            ? `border-dashed ${meta.dashedClass}`
-                            : 'border-solid';
-                          const infoId = `${catKey}:${section.id}:${title}`;
-                          return (
-                            <div
-                              key={infoId}
-                              onClick={() => addMean({ name: title, category: catKey })}
-                              className={`relative w-fit max-w-full sm:max-w-[18rem] flex min-h-[44px] flex-col items-center justify-center rounded-lg border px-4 pr-10 py-2 text-center leading-tight cursor-pointer ${statusBorderClass} ${already ? meta.dashedClass : 'border-slate-200 dark:border-white/15'} ${meta.color} hover:bg-slate-100 dark:hover:bg-white/10 transition`}
-                            >
-                              <button
-                                type="button"
-                                onClick={(event) => {
-                                  event.preventDefault();
-                                  event.stopPropagation();
-                                  setOpenInfoCard((prev) => (
-                                    prev?.id === infoId
-                                      ? null
-                                      : { id: infoId, title, fullName: m.fullName, capabilities: m.capabilities }
-                                  ));
-                                }}
-                                className="absolute top-2 right-2 z-10 w-5 h-5 rounded-full border border-current/30 bg-white/70 dark:bg-black/20 flex items-center justify-center text-[12px] font-serif italic leading-none opacity-80 hover:opacity-100"
-                                aria-label={`Informations sur ${title}`}
-                                title={`Informations sur ${title}`}
-                              >
-                                i
-                              </button>
-                              <div className="text-[15px] leading-tight font-medium">{title}</div>
-                              {already && <div className="text-[11px] text-slate-500 dark:text-gray-300 mt-0.5">{isRequested ? 'Demandé' : 'Sur place'}</div>}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ));
-                })()}
-              </div>
-            );
-          })}
+                <button type="button" aria-expanded={expanded} onClick={() => setOpenInfoCard(expanded ? null : { id: infoId, title: mean.name, fullName: mean.fullName, capabilities: mean.capabilities })} className="flex min-h-9 w-full items-center justify-between border-t border-slate-100 px-3 text-[11px] text-slate-500 dark:border-white/5 dark:text-gray-400">Capacités <ChevronDown className={`h-3 w-3 ${expanded ? 'rotate-180' : ''}`} /></button>
+                {expanded && <p className="break-words px-3 pb-3 text-xs leading-relaxed text-slate-600 dark:text-gray-300">{mean.fullName && <strong className="mb-1 block">{mean.fullName}</strong>}{mean.capabilities || 'Aucune capacité renseignée.'}</p>}
+              </div>;
+            })}
           </div>
+        </section>;
+      })}
     </div>
   );
 
-  const filterDialog = isFilterOpen ? (
-    <ViewportModal onClose={() => setIsFilterOpen(false)} closeOnBackdrop>
-      <div
-        className="relative w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-white/10 dark:bg-[#0f121a]"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Filtres des moyens"
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-            <Filter className="h-4 w-4" />
-            Filtres
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsFilterOpen(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            aria-label="Fermer les filtres"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="mt-3 space-y-2 text-sm">
-          <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-gray-200">
-              <Clock className="h-4 w-4 text-amber-500" />
-              Demandé
-            </div>
-            <input
-              type="checkbox"
-              checked={selectionFilters.requested}
-              onChange={() => setSelectionFilters((prev) => ({ ...prev, requested: !prev.requested }))}
-            />
-          </label>
-          <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-gray-200">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              Sur place
-            </div>
-            <input
-              type="checkbox"
-              checked={selectionFilters.onSite}
-              onChange={() => setSelectionFilters((prev) => ({ ...prev, onSite: !prev.onSite }))}
-            />
-          </label>
-          <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-gray-200">
-              <ArrowRight className="h-4 w-4 text-blue-500" />
-              À affecter
-            </div>
-            <input
-              type="checkbox"
-              checked={selectionFilters.toAssign}
-              onChange={() => setSelectionFilters((prev) => ({ ...prev, toAssign: !prev.toAssign }))}
-            />
-          </label>
-          <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-white/10 dark:bg-white/5">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-gray-200">
-              <MapPin className="h-4 w-4 text-purple-500" />
-              Affectés
-            </div>
-            <input
-              type="checkbox"
-              checked={selectionFilters.assigned}
-              onChange={() => setSelectionFilters((prev) => ({ ...prev, assigned: !prev.assigned }))}
-            />
-          </label>
-        </div>
-        <div className="flex items-center justify-between gap-2 pt-3">
-          <button
-            type="button"
-            onClick={resetSelectionFilters}
-            className="rounded-lg px-3 py-1.5 text-[12px] btn-danger transition"
-          >
-            Réinitialiser
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsFilterOpen(false)}
-            className="rounded-lg px-3 py-1.5 text-[12px] btn-neutral transition"
-          >
-            Fermer
-          </button>
-        </div>
+  const assignmentPanel = (
+    <div className="space-y-5">
+      <p className="text-sm text-slate-500 dark:text-gray-400">Choisissez le secteur, puis cochez les moyens à lui affecter.</p>
+      <label className="block space-y-2 text-sm font-medium text-slate-700 dark:text-gray-200">
+        <span>Secteur de destination</span>
+        <select value={assignmentTarget} onChange={(event) => setAssignmentTarget(event.target.value)} disabled={!assignableNodes.length} className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-slate-900 dark:border-white/15 dark:bg-[#151b27] dark:text-white">
+          <option value="" disabled>{assignableNodes.length ? 'Choisir un secteur…' : 'Aucun secteur disponible'}</option>
+          {assignableNodes.map((node) => <option key={node.id} value={node.id}>{node.label}</option>)}
+        </select>
+      </label>
+      {!assignableNodes.length && <button type="button" onClick={() => { setReturnToAssignment(true); setActiveManager('sectors'); }} className="min-h-11 text-sm font-medium text-blue-600 dark:text-blue-400">Créer un secteur</button>}
+      <div className="space-y-2">
+        {unassignedCount === 0 && <p className="py-4 text-sm text-slate-500 dark:text-gray-400">{selected.length ? 'Tous les moyens sont déjà affectés.' : 'Ajoutez d’abord des moyens.'}</p>}
+        {selected.filter((mean) => !octTree || !meanExistsInTree(octTree, mean.id)).map((mean) => {
+          const assigned = false;
+          return <label key={mean.id} className={`flex min-h-16 items-center gap-3 rounded-xl border p-3 ${assignmentIds.includes(mean.id) && !assigned ? 'border-blue-300 bg-blue-50 dark:border-blue-500/40 dark:bg-blue-500/10' : 'border-slate-200 dark:border-white/10'} ${assigned ? 'opacity-60' : 'cursor-pointer'}`}>
+            <input type="checkbox" disabled={assigned} checked={!assigned && assignmentIds.includes(mean.id)} onChange={(event) => setAssignmentIds((prev) => event.target.checked ? [...prev, mean.id] : prev.filter((id) => id !== mean.id))} className="h-5 w-5 accent-blue-600" />
+            <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold text-slate-900 dark:text-white">{mean.name}</p><p className="text-xs text-slate-500 dark:text-gray-400">{mean.status === 'demande' ? 'Demandé' : 'Sur place'}</p></div>
+            <span className="max-w-[45%] break-words text-xs text-slate-500 dark:text-gray-400">{assignedLocation(mean) || 'À affecter'}</span>
+          </label>;
+        })}
       </div>
-    </ViewportModal>
-  ) : null;
 
-  const infoDialog = openInfoCard ? (
-    <ViewportModal onClose={() => setOpenInfoCard(null)} closeOnBackdrop>
-      <div
-        className="relative w-fit max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl dark:border-white/10 dark:bg-[#10141d] sm:max-w-[36rem]"
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Informations sur ${openInfoCard.title}`}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="break-words text-base font-semibold text-slate-900 dark:text-white">{openInfoCard.title}</div>
-            {openInfoCard.fullName && (
-              <div className="mt-1 break-words text-xs text-slate-600 dark:text-gray-300">{openInfoCard.fullName}</div>
-            )}
-          </div>
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-slate-900 dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
-            onClick={() => setOpenInfoCard(null)}
-            aria-label="Fermer"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    </div>
+  );
+  const managerTitle = activeManager === 'catalogue' ? 'Ajouter des moyens' : activeManager === 'sectors' ? 'Gérer les secteurs' : 'Affecter les moyens';
+  const managerDialog = activeManager ? (
+    <ViewportModal onClose={() => setActiveManager(null)} closeOnBackdrop>
+      <div ref={managerRef} role="dialog" aria-modal="true" aria-labelledby="means-manager-title" onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const elements = managerRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]');
+        if (!elements?.length) return;
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }} className="flex max-h-[calc(100dvh-2rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0f121a]">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-white/10 sm:px-6">
+          <h3 id="means-manager-title" className="text-lg font-semibold text-slate-900 dark:text-white">{managerTitle}</h3>
+          <button type="button" onClick={() => setActiveManager(null)} aria-label="Fermer la fenêtre" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
         </div>
-        <div className="mt-3 break-words text-sm leading-relaxed text-slate-600 dark:text-gray-300">
-          {openInfoCard.capabilities || 'Aucune capacité renseignée.'}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-5">
+          {activeManager === 'catalogue' ? recueilPanel : activeManager === 'sectors' ? sectorsPanel : assignmentPanel}
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-[#151b27] sm:px-6">
+          <span role="status" className="text-sm text-slate-500 dark:text-gray-400">{activeManager === 'catalogue' ? `${selected.length} moyens sélectionnés${lastAdded ? ` · ${lastAdded} ajouté` : ''}` : activeManager === 'sectors' ? `${sectors.length} secteurs` : `${assignmentIds.filter((id) => selected.some((mean) => mean.id === id) && (!octTree || !meanExistsInTree(octTree, id))).length} moyens à affecter`}</span>
+          {activeManager === 'assignment' ? <button type="button" disabled={!assignmentTarget || !assignableNodes.some((node) => node.id === assignmentTarget) || !assignmentIds.some((id) => selected.some((mean) => mean.id === id) && (!octTree || !meanExistsInTree(octTree, id)))} onClick={() => {
+            selected.filter((mean) => assignmentIds.includes(mean.id)).forEach((mean) => handleAssignMean(mean, assignmentTarget));
+            setActiveManager(null);
+          }} className="min-h-12 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40">Confirmer l’affectation</button> : <button type="button" onClick={() => { if (returnToAssignment && activeManager === 'sectors') { setReturnToAssignment(false); setActiveManager('assignment'); } else setActiveManager(null); }} className="min-h-12 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700">{returnToAssignment && activeManager === 'sectors' ? 'Retour à l’affectation' : 'Voir les moyens'}</button>}
         </div>
       </div>
     </ViewportModal>
   ) : null;
 
   const content = (
-    <div className="flex min-h-0 w-full flex-1 flex-col gap-4 overflow-visible p-2 sm:gap-5 sm:p-4 md:overflow-hidden">
-      <div className="min-h-0 w-full md:hidden">
-        <Swiper
-          modules={[Pagination]}
-          slidesPerView={1}
-          spaceBetween={12}
-          autoHeight
-          observer
-          observeParents
-          observeSlideChildren
-          allowTouchMove
-          resistance
-          resistanceRatio={0.85}
-          onSwiper={(swiper) => {
-            mobileSwiperRef.current = swiper;
-          }}
-          onSlideChange={(swiper) => setMobileSlideIndex(swiper.activeIndex)}
-          pagination={false}
-          className="atlas-mobile-slider"
-          aria-label="Navigation de la gestion des moyens"
-        >
-          <SwiperSlide className="!h-auto">{recueilPanel}</SwiperSlide>
-          <SwiperSlide className="!h-auto">{sectorsPanel}</SwiperSlide>
-          <SwiperSlide className="!h-auto">{selectionPanel}</SwiperSlide>
-        </Swiper>
-        <div className="mt-2 flex min-h-7 items-center justify-center gap-1.5" aria-label="Position dans la gestion des moyens">
-          {['Recueil des moyens', 'Secteurs', 'Sélection'].map((label, index) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => mobileSwiperRef.current?.slideTo(index)}
-              className="flex min-h-7 min-w-7 items-center justify-center rounded-full"
-              aria-label={`Afficher ${label}`}
-              aria-current={mobileSlideIndex === index ? 'step' : undefined}
-            >
-              <span
-                className={`block h-2 rounded-full transition-all ${mobileSlideIndex === index ? 'w-5 bg-blue-600' : 'w-2 bg-slate-300 dark:bg-slate-600'}`}
-              />
-            </button>
-          ))}
-        </div>
+    <div className="space-y-5 p-3 sm:p-5">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Gestion des moyens">
+        <button type="button" onClick={() => setActiveManager('catalogue')} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-2 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 sm:flex-row sm:gap-2"><Plus className="h-5 w-5" /> Ajouter<span className="hidden sm:inline">des moyens</span></button>
+        <button type="button" onClick={() => setActiveManager('sectors')} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10 sm:flex-row sm:gap-2"><MapPin className="h-5 w-5" /> Secteurs</button>
+        <button type="button" onClick={() => openAssignment()} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10 sm:flex-row sm:gap-2"><ArrowRight className="h-5 w-5" /> Affecter</button>
       </div>
-
-      <div className="hidden min-h-0 flex-1 flex-col gap-5 overflow-hidden md:flex md:flex-row">
-        <div className="flex w-full min-w-0 flex-col gap-5 md:w-auto md:flex-1">
-          {selectionPanel}
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-5 overflow-hidden md:w-[min(50rem,calc(100vw-32rem))] md:flex-none">
-          {sectorsPanel}
-          {recueilPanel}
-        </div>
-      </div>
-      {filterDialog}
-      {infoDialog}
+      {selectionPanel}
+      {managerDialog}
     </div>
   );
 

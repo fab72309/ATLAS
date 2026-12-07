@@ -1,0 +1,5030 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-09-20",
+  "priority_order": "ascending",
+  "priority_policy": "Ordre éditorial de présélection, jamais règle automatique de décision. La sécurité des intervenants est transversale et indépendante du rang.",
+  "contexts": [
+    {
+      "id": "fire",
+      "label": "Incendie",
+      "aliases": [
+        "Incendie"
+      ]
+    },
+    {
+      "id": "explosion",
+      "label": "Explosion",
+      "aliases": [
+        "Explosion"
+      ]
+    },
+    {
+      "id": "gas",
+      "label": "Risque Gaz",
+      "aliases": [
+        "Risque Gaz"
+      ]
+    },
+    {
+      "id": "medical",
+      "label": "SUAP",
+      "aliases": [
+        "SUAP",
+        "SSUAP"
+      ]
+    },
+    {
+      "id": "road",
+      "label": "Accident de circulation",
+      "aliases": [
+        "Accident de circulation"
+      ]
+    },
+    {
+      "id": "mass_casualties",
+      "label": "SMV",
+      "aliases": [
+        "SMV"
+      ]
+    },
+    {
+      "id": "nrbc",
+      "label": "NRBC",
+      "aliases": [
+        "NRBC"
+      ]
+    },
+    {
+      "id": "chemical",
+      "label": "Risque Chimique",
+      "aliases": [
+        "Risque Chimique",
+        "Chimique"
+      ]
+    },
+    {
+      "id": "radiological",
+      "label": "Risque Radiologique",
+      "aliases": [
+        "Risque Radiologique",
+        "Radiologique"
+      ]
+    },
+    {
+      "id": "pollution",
+      "label": "Pollution",
+      "aliases": [
+        "Pollution"
+      ]
+    },
+    {
+      "id": "animals",
+      "label": "Animaux",
+      "aliases": [
+        "Animaux"
+      ]
+    },
+    {
+      "id": "flood",
+      "label": "Inondation",
+      "aliases": [
+        "Inondation"
+      ]
+    },
+    {
+      "id": "collapse",
+      "label": "Effondrement",
+      "aliases": [
+        "Effondrement",
+        "Risque Bâtimentaire",
+        "Risque Batimentaire"
+      ]
+    },
+    {
+      "id": "perilous",
+      "label": "Milieux Périlleux",
+      "aliases": [
+        "Milieux Périlleux",
+        "Milieux périlleux"
+      ]
+    },
+    {
+      "id": "tunnel",
+      "label": "Tunnel",
+      "aliases": [
+        "Tunnel"
+      ]
+    },
+    {
+      "id": "storm",
+      "label": "Tempête",
+      "aliases": [
+        "Tempête"
+      ]
+    },
+    {
+      "id": "wind_turbine",
+      "label": "Éoliennes",
+      "aliases": [
+        "Éoliennes"
+      ]
+    },
+    {
+      "id": "rail",
+      "label": "Accident ferroviaire",
+      "aliases": [
+        "Accident ferroviaire",
+        "Ferroviaire"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "GDO_COMMAND_FRAME",
+      "title": "Exercice du commandement et conduite des opérations",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Exercice-Commandement-Conduite-Operations-V2.pdf",
+      "edition": "2e édition, juin 2020",
+      "locator": "p. 53-55, § 5.6.2 : ordres et objectifs personnes/biens/environnement",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_COMMAND_ASSESS",
+      "title": "Exercice du commandement et conduite des opérations",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Exercice-Commandement-Conduite-Operations-V2.pdf",
+      "edition": "2e édition, juin 2020",
+      "locator": "p. 40, 49-51, § 5.2-5.5 : évaluation, renseignement, reconnaissance et analyse source-flux-cible",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_COMMAND_SAFETY",
+      "title": "Exercice du commandement et conduite des opérations",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Exercice-Commandement-Conduite-Operations-V2.pdf",
+      "edition": "2e édition, juin 2020",
+      "locator": "p. 52-54, § 5.6 : bénéfice-risque et mesures de sécurité",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_COMMAND_ANTICIPATION",
+      "title": "Exercice du commandement et conduite des opérations",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Exercice-Commandement-Conduite-Operations-V2.pdf",
+      "edition": "2e édition, juin 2020",
+      "locator": "p. 58 et 65-67, § 5.7.4.3-5.7.4.5 : anticipation et planification",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_FIRE_PEOPLE",
+      "title": "Interventions sur les incendies de structures",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Interventions-Incendies-Structures.pdf",
+      "edition": "Version du 16 avril 2018",
+      "locator": "p. 71-72, § 3 : sauvetages et mises en sécurité ; balance bénéfice-risque",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_FIRE_PROTECTION",
+      "title": "Interventions sur les incendies de structures",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Interventions-Incendies-Structures.pdf",
+      "edition": "Version du 16 avril 2018",
+      "locator": "p. 72-73, § 4.1-4.3 : propagations externes et attaque massive depuis une position défensive",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_GAS_ZONING",
+      "title": "Interventions en présence de gaz",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Interventions-Presence-De-Gaz.pdf",
+      "edition": "1re édition, décembre 2021",
+      "locator": "p. 132-135, § 1 : zonage, périmètre et choix évacuation/confinement selon bénéfice-risque",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_GAS_CONTROL",
+      "title": "Interventions en présence de gaz",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO-Interventions-Presence-De-Gaz.pdf",
+      "edition": "1re édition, décembre 2021",
+      "locator": "p. 135-137 et 139, § 2.1-2.2 : analyse, mesures, anticipation et stabilisation ; organe de coupure autorisé",
+      "verified_at": "2026-09-20"
+    },
+    {
+      "id": "GDO_ROAD_MARKING",
+      "title": "Opérations de secours en milieu routier",
+      "issuer": "DGSCGC",
+      "url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/GDO_OPERATIONS_MILIEU_ROUTIER_2025_DGSCGC.pdf",
+      "edition": "1re édition, juillet 2025",
+      "locator": "p. 107 : risque de suraccident, prévention prioritaire et balisage",
+      "verified_at": "2026-09-20"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ_001",
+      "label": "Protéger les populations",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "priority": 1,
+      "source_refs": [
+        "GDO_COMMAND_FRAME",
+        "GDO_FIRE_PEOPLE"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_002",
+      "label": "Limiter le nombre de victimes",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "priority": 2,
+      "source_refs": [
+        "GDO_COMMAND_FRAME",
+        "GDO_FIRE_PEOPLE"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_003",
+      "label": "Limiter l'aggravation de l'état des victimes",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "priority": 3,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_004",
+      "label": "Éviter le suraccident routier / ferroviaire",
+      "contexts": [
+        "road",
+        "rail",
+        "tunnel"
+      ],
+      "priority": 4,
+      "source_refs": [
+        "GDO_ROAD_MARKING"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Prévention du suraccident routier vérifiée. Les mesures ferroviaires historiques restent pending_review."
+    },
+    {
+      "id": "OBJ_005",
+      "label": "Protéger les intervenants",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "priority": 5,
+      "source_refs": [
+        "GDO_COMMAND_SAFETY"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_006",
+      "label": "Éviter la panique",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "priority": 6,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_007",
+      "label": "Enrayer la propagation de l’incendie",
+      "contexts": [
+        "fire"
+      ],
+      "priority": 7,
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_008",
+      "label": "Éteindre le foyer (principal / secondaire…)",
+      "contexts": [
+        "fire"
+      ],
+      "priority": 8,
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_009",
+      "label": "Baisser l'intensité de l'incendie",
+      "contexts": [
+        "fire"
+      ],
+      "priority": 9,
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_010",
+      "label": "Préserver les biens exposés",
+      "contexts": [
+        "fire"
+      ],
+      "priority": 10,
+      "source_refs": [
+        "GDO_COMMAND_FRAME"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_011",
+      "label": "Éviter l'explosion",
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc"
+      ],
+      "priority": 11,
+      "source_refs": [
+        "GDO_GAS_CONTROL"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Objectif général appuyé sur les pages citées ; application technique limitée aux manœuvres admissibles et à leurs contextes, sous validation humaine."
+    },
+    {
+      "id": "OBJ_012",
+      "label": "Éviter les mises à feu",
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "fire"
+      ],
+      "priority": 12,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_013",
+      "label": "Eviter la pollution",
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "priority": 13,
+      "source_refs": [
+        "GDO_COMMAND_FRAME"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_014",
+      "label": "Limiter la pollution",
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "priority": 14,
+      "source_refs": [
+        "GDO_COMMAND_FRAME"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_015",
+      "label": "Réduire les effets de la pollution",
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "priority": 15,
+      "source_refs": [
+        "GDO_COMMAND_FRAME"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_016",
+      "label": "Assurer la permanence de l'eau",
+      "contexts": [
+        "fire"
+      ],
+      "priority": 16,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_017",
+      "label": "Identifier les produits et les risques",
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "radiological",
+        "pollution"
+      ],
+      "priority": 17,
+      "source_refs": [
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_018",
+      "label": "Assurer la récupération du produit",
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "priority": 18,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_019",
+      "label": "Limiter la dispersion du produit",
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "priority": 19,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_020",
+      "label": "Protéger et prendre en charge les animaux",
+      "contexts": [
+        "animals"
+      ],
+      "priority": 20,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_021",
+      "label": "Stabiliser les structures",
+      "contexts": [
+        "collapse",
+        "perilous",
+        "tunnel"
+      ],
+      "priority": 21,
+      "source_refs": [],
+      "review_status": "pending_review",
+      "source_scope": "Cadre général des enjeux et du renseignement uniquement ; classement et contextes sont des choix éditoriaux ATLAS, sans validation technique SIS."
+    },
+    {
+      "id": "OBJ_022",
+      "label": "Maîtriser la menace",
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "radiological",
+        "pollution"
+      ],
+      "priority": 22,
+      "source_refs": [
+        "GDO_GAS_CONTROL"
+      ],
+      "review_status": "source_checked",
+      "source_scope": "Maîtrise de la menace : principe vérifié pour gaz et incendie uniquement ; aucun procédé NRBC/chimique validé par cette fiche."
+    }
+  ],
+  "maneuvers": [
+    {
+      "id": "MAN_001",
+      "label": "Confiner les personnes dans le cadre d’une mise en sécurité incendie",
+      "objective_ids": [
+        "OBJ_001"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "population_exposure_assessed",
+        "confinement_location_assessed",
+        "protective_action_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PEOPLE"
+      ],
+      "review_status": "source_checked",
+      "notes": "Incendie de structure uniquement ; alternative à une évacuation selon exposition et sécurité évaluées. Ne pas appliquer cette fiche au gaz ou au NRBC.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_002",
+      "label": "Évacuer les personnes exposées selon le cheminement validé",
+      "objective_ids": [
+        "OBJ_001"
+      ],
+      "contexts": [
+        "fire",
+        "gas"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "population_exposure_assessed",
+        "evacuation_route_assessed",
+        "reception_location_identified",
+        "protective_action_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PEOPLE",
+        "GDO_GAS_ZONING"
+      ],
+      "review_status": "source_checked",
+      "notes": "Ne pas rendre l’évacuation systématique. Tenir compte du trajet, de la durée, de l’exposition et des moyens ; choix validé par le COS.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_003",
+      "label": "Mettre en sécurité les personnes menacées par l’incendie",
+      "objective_ids": [
+        "OBJ_001"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "population_exposure_assessed",
+        "protective_action_validated",
+        "safe_relocation_conditions_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PEOPLE"
+      ],
+      "review_status": "source_checked",
+      "notes": "Mise en sécurité distincte du sauvetage vital immédiat ; modalités retenues après évaluation.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_004",
+      "label": "Diluer / Disperser le flux toxique",
+      "objective_ids": [
+        "OBJ_001"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_005",
+      "label": "Recueillir les renseignements disponibles et préciser les enjeux exposés",
+      "objective_ids": [
+        "OBJ_002"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "notes": "Portée limitée au recueil et à la transmission des informations existantes ; aucune pénétration, mesure instrumentée ou engagement technique n’est autorisé par cette fiche.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_006",
+      "label": "Rassembler les impliqués",
+      "objective_ids": [
+        "OBJ_002"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_007",
+      "label": "Délimiter et contrôler le périmètre de sécurité gaz",
+      "objective_ids": [
+        "OBJ_001",
+        "OBJ_002",
+        "OBJ_005"
+      ],
+      "contexts": [
+        "gas"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "gas_hazard_assessed",
+        "perimeter_validated",
+        "access_control_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_GAS_ZONING"
+      ],
+      "review_status": "source_checked",
+      "notes": "Contours fixés par le COS et réévalués ; ne générer aucun rayon numérique. Tenir compte des EPI, accès et limites des moyens.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_008",
+      "label": "Réaliser les sauvetages identifiés sur l’incendie",
+      "objective_ids": [
+        "OBJ_001",
+        "OBJ_002"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "victim_location_confirmed",
+        "rescue_plan_validated",
+        "rescue_resources_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PEOPLE"
+      ],
+      "review_status": "source_checked",
+      "notes": "Danger vital et imminent ; engagement subordonné à la balance bénéfice-risque validée. Aucun mode de pénétration n’est prescrit par cette fiche.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_009",
+      "label": "Mettre en place et activer un PRV",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_010",
+      "label": "Recenser et prendre en charge / évacuer les victimes",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_011",
+      "label": "Prendre en charge, médicaliser, évacuer les victimes",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_012",
+      "label": "Procéder à leur désincarcération / dégagement",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_013",
+      "label": "Mettre en place un sas / chaine de décontamination",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_014",
+      "label": "Assurer le balisage de l’intervention routière",
+      "objective_ids": [
+        "OBJ_004",
+        "OBJ_005"
+      ],
+      "contexts": [
+        "road"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "road_layout_assessed",
+        "traffic_protection_plan_validated",
+        "marking_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_ROAD_MARKING"
+      ],
+      "review_status": "source_checked",
+      "notes": "Prévenir le suraccident ; implantation et coordination conformes au dispositif validé. Aucune distance ou fermeture d’axe inventée.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_015",
+      "label": "Couper les axes routiers",
+      "objective_ids": [
+        "OBJ_004"
+      ],
+      "contexts": [
+        "road",
+        "tunnel"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_016",
+      "label": "Couper l'alimentation électrique ferroviaire",
+      "objective_ids": [
+        "OBJ_004"
+      ],
+      "contexts": [
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed",
+        "rail_operator_coordination_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_017",
+      "label": "Ralentir le circulation ferroviaire",
+      "objective_ids": [
+        "OBJ_004"
+      ],
+      "contexts": [
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed",
+        "rail_operator_coordination_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_018",
+      "label": "Interrompre la circulation ferroviaire",
+      "objective_ids": [
+        "OBJ_004"
+      ],
+      "contexts": [
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed",
+        "rail_operator_coordination_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_019",
+      "label": "Rappeler les mesures de sécurité validées par le commandement",
+      "objective_ids": [
+        "OBJ_005"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "safety_instructions_validated"
+      ],
+      "blocking_facts": [
+        "safety_instructions_contradictory"
+      ],
+      "source_refs": [
+        "GDO_COMMAND_SAFETY"
+      ],
+      "review_status": "source_checked",
+      "notes": "Consignes établies par le commandement ; ne pas inventer de distance, équipement ou seuil.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_020",
+      "label": "Mettre en place un SSO",
+      "objective_ids": [
+        "OBJ_005"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_021",
+      "label": "S’assurer de la coupure des énergies",
+      "objective_ids": [
+        "OBJ_005"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_022",
+      "label": "Regrouper les personnes",
+      "objective_ids": [
+        "OBJ_006"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_023",
+      "label": "Informer les personnes",
+      "objective_ids": [
+        "OBJ_006"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "affected_area_assessed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_024",
+      "label": "Reconnaitre l'intégralité des locaux",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_025",
+      "label": "Établir des moyens hydrauliques contre les propagations externes",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "external_spread_risk_confirmed",
+        "hydraulic_resources_confirmed",
+        "extinguishing_agent_compatibility_confirmed",
+        "defensive_position_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "notes": "Protection selon source, flux et cibles ; moyens et application choisis par les intervenants qualifiés. Ne pas inventer un débit.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_026",
+      "label": "Assurer le désenfumage des locaux",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_027",
+      "label": "Créer un éxutoire en partie haute",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_028",
+      "label": "Fractionner / évacuer le stockage",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_029",
+      "label": "Faire la part du feu en …",
+      "objective_ids": [
+        "OBJ_007"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_030",
+      "label": "Protéger les tiers exposés au rayonnement de l’incendie",
+      "objective_ids": [
+        "OBJ_007",
+        "OBJ_010"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "exposed_targets_identified",
+        "hydraulic_resources_confirmed",
+        "extinguishing_agent_compatibility_confirmed",
+        "defensive_position_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "notes": "Protection des cibles exposées depuis des positions validées ; distinguer les tiers humains des biens.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_031",
+      "label": "Attaque du feu à … (eau / Q = L/min)",
+      "objective_ids": [
+        "OBJ_008"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_032",
+      "label": "Attaque massive eau dopée / mousse (Q =)",
+      "objective_ids": [
+        "OBJ_008"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_033",
+      "label": "Attaquer le feu par les communication existantes",
+      "objective_ids": [
+        "OBJ_008"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_034",
+      "label": "Attaquer le feu depuis une position extérieure défensive validée",
+      "objective_ids": [
+        "OBJ_008",
+        "OBJ_009",
+        "OBJ_022"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "external_attack_plan_validated",
+        "hydraulic_resources_confirmed",
+        "extinguishing_agent_compatibility_confirmed",
+        "defensive_position_validated",
+        "personnel_positions_coordinated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "notes": "Portée limitée à l’attaque extérieure défensive du §4.3. Ne pas assimiler à une attaque de transition. Pas de débit, portée ou dimensionnement inventés.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_035",
+      "label": "Réaliser un tapis de mousse (Q, hauteur)",
+      "objective_ids": [
+        "OBJ_009"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_036",
+      "label": "Interposer un moyen hydraulique contre le rayonnement externe",
+      "objective_ids": [
+        "OBJ_007",
+        "OBJ_010"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "radiant_heat_exposure_confirmed",
+        "hydraulic_resources_confirmed",
+        "extinguishing_agent_compatibility_confirmed",
+        "defensive_position_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_FIRE_PROTECTION"
+      ],
+      "review_status": "source_checked",
+      "notes": "Rayonnement thermique externe uniquement. Aucune efficacité revendiquée sur un flux toxique, gaz ou contamination.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_037",
+      "label": "Evacuer / Protéger les biens de valeur",
+      "objective_ids": [
+        "OBJ_010"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_038",
+      "label": "Ventiler les locaux",
+      "objective_ids": [
+        "OBJ_011"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_039",
+      "label": "Organiser les mesures gaz adaptées au zonage",
+      "objective_ids": [
+        "OBJ_005",
+        "OBJ_011",
+        "OBJ_017"
+      ],
+      "contexts": [
+        "gas"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "gas_identification_confirmed",
+        "qualified_measurement_team_available",
+        "measurement_equipment_suitable",
+        "measurement_plan_validated"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_GAS_CONTROL"
+      ],
+      "review_status": "source_checked",
+      "notes": "Mesures répétées en cohérence avec le zonage et ses limites ; aucun seuil ou verdict d’absence de danger inventé.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_040",
+      "label": "Fractionner / évacuer le stockage",
+      "objective_ids": [
+        "OBJ_011"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_041",
+      "label": "Assurer le refroidissement",
+      "objective_ids": [
+        "OBJ_011"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_042",
+      "label": "Faire arrêter la fuite par un organe de coupure autorisé",
+      "objective_ids": [
+        "OBJ_011",
+        "OBJ_022"
+      ],
+      "contexts": [
+        "gas"
+      ],
+      "required_facts": [
+        "qualified_resources_available",
+        "benefit_risk_assessment_validated",
+        "gas_shutoff_device_identified",
+        "gas_shutoff_operation_authorized",
+        "gas_operator_coordination_confirmed",
+        "safe_shutoff_access_confirmed"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [
+        "GDO_GAS_CONTROL"
+      ],
+      "review_status": "source_checked",
+      "notes": "Limité au gaz, organe dont la manœuvre est autorisée, conditions de sécurité réunies. Ne pas prescrire une coupure électrique générique ni l’extinction d’une fuite enflammée non maîtrisable.",
+      "source_scope": "Principe tactique précisément localisé ; les conditions booléennes sont des garde-fous applicatifs ATLAS, non une procédure exhaustive. Validation finale du COS requise."
+    },
+    {
+      "id": "MAN_043",
+      "label": "Assurer le refroidissement",
+      "objective_ids": [
+        "OBJ_012"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_044",
+      "label": "Colmater les réseaux (eau, assainissement)",
+      "objective_ids": [
+        "OBJ_013"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_045",
+      "label": "Mettre en place un barrage (levée de terre)",
+      "objective_ids": [
+        "OBJ_013"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_046",
+      "label": "Mettre le site en retention",
+      "objective_ids": [
+        "OBJ_013"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_047",
+      "label": "Mettre en place un rideau d'eau",
+      "objective_ids": [
+        "OBJ_014"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_048",
+      "label": "Mettre en place un barrage",
+      "objective_ids": [
+        "OBJ_014"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_049",
+      "label": "Récupérer le produit",
+      "objective_ids": [
+        "OBJ_014"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_050",
+      "label": "Diluer le polluant",
+      "objective_ids": [
+        "OBJ_015"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_051",
+      "label": "Neutraliser le polluant",
+      "objective_ids": [
+        "OBJ_015"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_052",
+      "label": "Alimenter les engins à hauteur de Q = L/min",
+      "objective_ids": [
+        "OBJ_016"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_053",
+      "label": "Assurer les norias",
+      "objective_ids": [
+        "OBJ_016"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_054",
+      "label": "Procéder à l'alimentation (colonne, P. relais)",
+      "objective_ids": [
+        "OBJ_016"
+      ],
+      "contexts": [
+        "fire"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_055",
+      "label": "Recueillir les informations disponibles sur les produits et leurs risques",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "explosion",
+        "gas",
+        "chemical",
+        "nrbc",
+        "radiological",
+        "pollution"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "notes": "Portée limitée au recueil et à la transmission des informations existantes ; aucune pénétration, mesure instrumentée ou engagement technique n’est autorisé par cette fiche.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_056",
+      "label": "Mettre le site en retention",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_057",
+      "label": "Mettre en place un barrage",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_058",
+      "label": "Colmater les réseaux",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_059",
+      "label": "Déplacer les produits dangereux",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_060",
+      "label": "Effectuer des relevés / Prélèvements",
+      "objective_ids": [
+        "OBJ_017"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_061",
+      "label": "Mettre en place un chantier de récupération",
+      "objective_ids": [
+        "OBJ_018"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_062",
+      "label": "Assurer le transvasement du produit",
+      "objective_ids": [
+        "OBJ_018"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_063",
+      "label": "Fixer la contamination",
+      "objective_ids": [
+        "OBJ_019"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available",
+        "substance_identified",
+        "product_compatibility_confirmed",
+        "specialist_advice_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met",
+        "substance_incompatible_or_unknown"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Import historique conservé pour revue métier. Ne pas proposer automatiquement. Les conditions sont des verrous éditoriaux minimaux, non une procédure opérationnelle exhaustive.",
+      "source_scope": "Cadre général seulement ; aucune validation de technique particulière par le GDO commandement."
+    },
+    {
+      "id": "MAN_ANIMALS",
+      "label": "Organiser la prise en charge des animaux",
+      "objective_ids": [
+        "OBJ_020"
+      ],
+      "contexts": [
+        "animals"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Variante historique conservée ; qualification et validation métier requises."
+    },
+    {
+      "id": "MAN_STRUCTURES",
+      "label": "Consolider les structures instables",
+      "objective_ids": [
+        "OBJ_021"
+      ],
+      "contexts": [
+        "collapse",
+        "tunnel"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Variante historique conservée ; qualification et validation métier requises."
+    },
+    {
+      "id": "MAN_CONTAMINATION",
+      "label": "Isoler la zone contaminée",
+      "objective_ids": [
+        "OBJ_022"
+      ],
+      "contexts": [
+        "chemical",
+        "radiological",
+        "nrbc",
+        "pollution"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Variante historique conservée ; qualification et validation métier requises."
+    },
+    {
+      "id": "MAN_MEDICAL",
+      "label": "Organiser les moyens de secours aux victimes",
+      "objective_ids": [
+        "OBJ_003"
+      ],
+      "contexts": [
+        "medical",
+        "mass_casualties",
+        "road"
+      ],
+      "required_facts": [
+        "technical_procedure_validated",
+        "qualified_resources_available"
+      ],
+      "blocking_facts": [
+        "safety_conditions_not_met"
+      ],
+      "source_refs": [],
+      "review_status": "pending_review",
+      "notes": "Variante historique conservée ; qualification et validation métier requises."
+    },
+    {
+      "id": "MAN_ASSESSMENT",
+      "label": "Évaluer les enjeux à partir des renseignements disponibles",
+      "objective_ids": [
+        "OBJ_001",
+        "OBJ_002",
+        "OBJ_003",
+        "OBJ_004",
+        "OBJ_005",
+        "OBJ_006",
+        "OBJ_007",
+        "OBJ_008",
+        "OBJ_009",
+        "OBJ_010",
+        "OBJ_011",
+        "OBJ_012",
+        "OBJ_013",
+        "OBJ_014",
+        "OBJ_015",
+        "OBJ_016",
+        "OBJ_017",
+        "OBJ_018",
+        "OBJ_019",
+        "OBJ_020",
+        "OBJ_021",
+        "OBJ_022"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "notes": "Action de renseignement depuis les informations disponibles, sans imposer de déplacement ni de pénétration. Distinguer faits, hypothèses et inconnues. Adapter la demande au contexte ; ne préjuge pas des techniques à engager.",
+      "source_scope": "Synthèse éditoriale ATLAS des principes de renseignement et évaluation ; ne constitue pas une procédure de reconnaissance engagée."
+    },
+    {
+      "id": "MAN_INFORMATION",
+      "label": "Identifier les informations manquantes et demander leur confirmation",
+      "objective_ids": [
+        "OBJ_001",
+        "OBJ_002",
+        "OBJ_003",
+        "OBJ_004",
+        "OBJ_005",
+        "OBJ_006",
+        "OBJ_007",
+        "OBJ_008",
+        "OBJ_009",
+        "OBJ_010",
+        "OBJ_011",
+        "OBJ_012",
+        "OBJ_013",
+        "OBJ_014",
+        "OBJ_015",
+        "OBJ_016",
+        "OBJ_017",
+        "OBJ_018",
+        "OBJ_019",
+        "OBJ_020",
+        "OBJ_021",
+        "OBJ_022"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "notes": "Action de renseignement depuis les informations disponibles, sans imposer de déplacement ni de pénétration. Distinguer faits, hypothèses et inconnues. Adapter la demande au contexte ; ne préjuge pas des techniques à engager.",
+      "source_scope": "Synthèse éditoriale ATLAS des principes de renseignement et évaluation ; ne constitue pas une procédure de reconnaissance engagée."
+    },
+    {
+      "id": "MAN_COMMAND_CONTINUITY",
+      "label": "Coordonner les actions en cours et leurs comptes rendus",
+      "objective_ids": [
+        "OBJ_002",
+        "OBJ_005",
+        "OBJ_008"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_FRAME",
+        "GDO_COMMAND_ASSESS"
+      ],
+      "review_status": "source_checked",
+      "notes": "Coordination des actions explicitement rapportées, de leurs interfaces et de leurs comptes rendus. Ne valide ni ne prolonge une technique, ne réaffecte aucun moyen et ne remplace pas une réévaluation de sécurité.",
+      "source_scope": "Synthèse ATLAS du cadre des ordres, de la coordination et du renseignement ; ne constitue pas une prescription technique."
+    },
+    {
+      "id": "MAN_CASUALTY_COORDINATION",
+      "label": "Coordonner la prise en compte des victimes et intervenants atteints",
+      "objective_ids": [
+        "OBJ_002",
+        "OBJ_005"
+      ],
+      "contexts": [
+        "fire",
+        "explosion",
+        "gas",
+        "medical",
+        "road",
+        "mass_casualties",
+        "nrbc",
+        "chemical",
+        "radiological",
+        "pollution",
+        "animals",
+        "flood",
+        "collapse",
+        "perilous",
+        "tunnel",
+        "storm",
+        "wind_turbine",
+        "rail"
+      ],
+      "required_facts": [],
+      "blocking_facts": [],
+      "source_refs": [
+        "GDO_COMMAND_FRAME",
+        "GDO_COMMAND_SAFETY"
+      ],
+      "review_status": "source_checked",
+      "notes": "Décision de commandement : organiser la sortie d’exposition, la prise en compte par le dispositif sanitaire présent ou demandé, l’aptitude des équipes restantes et l’adaptation du dispositif. Ne prescrit aucun soin, diagnostic ou protocole médical.",
+      "source_scope": "Synthèse ATLAS du cadre des objectifs et de la sécurité des intervenants ; ne constitue pas une procédure médicale."
+    }
+  ],
+  "legacy_mapping": [
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 1,
+      "id": "OBJ_001",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - Protéger les populations",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 2,
+      "id": "OBJ_002",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2 - Limiter le nombre de victimes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 3,
+      "id": "OBJ_003",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3 - Limiter l'aggravation de l'état des victimes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 4,
+      "id": "OBJ_004",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4 - Éviter le suraccident routier / ferroviaire",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 5,
+      "id": "OBJ_005",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "5 - Protéger les intervenants",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 6,
+      "id": "OBJ_006",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "6 - Éviter la panique",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 7,
+      "id": "OBJ_007",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - Enrayer la propagation à…",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 8,
+      "id": "OBJ_008",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2 - Éteindre le foyer (principal / secondaire…)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 9,
+      "id": "OBJ_009",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3 - Baisser l'intensité de l'incendie",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 10,
+      "id": "OBJ_010",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4 - Préserver le bâtiment administratif /",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 11,
+      "id": "OBJ_011",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - Éviter l'explosion",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 12,
+      "id": "OBJ_012",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2 - Éviter les mises à feu",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 13,
+      "id": "OBJ_013",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - Eviter la pollution",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 14,
+      "id": "OBJ_014",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2 - Limiter la pollution",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 15,
+      "id": "OBJ_015",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3 - Réduire les effets de la pollution",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 16,
+      "id": "OBJ_016",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - Assurer la permanence de l'eau",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 17,
+      "id": "OBJ_017",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1 - identifier le(s) produit(s) et le(s) risque(s)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 18,
+      "id": "OBJ_018",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2 - Assurer la récupération du produit",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "objective",
+      "index": 19,
+      "id": "OBJ_019",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3 - Limiter la dispersion du produit",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 1,
+      "id": "MAN_001",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 - Confiner les personnes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 2,
+      "id": "MAN_002",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 - Évacuer les populations",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 3,
+      "id": "MAN_003",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 - Effectuer les mises en sécurité",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 4,
+      "id": "MAN_004",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 - Diluer / Disperser le flux toxique",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 5,
+      "id": "MAN_005",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.1 - Réaliser des reconnaissances",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 6,
+      "id": "MAN_006",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 - Rassembler les impliqués",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 7,
+      "id": "MAN_007",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.3 - Établir un périmètre de sécurité à… mètres",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 8,
+      "id": "MAN_008",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.4 - Réaliser des sauvetages",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 9,
+      "id": "MAN_009",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.1 - Mettre en place et activer un PRV",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 10,
+      "id": "MAN_010",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.2 – Recenser et prendre en charge / évacuer les victimes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 11,
+      "id": "MAN_011",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.3 - Prendre en charge, médicaliser, évacuer les victimes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 12,
+      "id": "MAN_012",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.4 - Procéder à leur désincarcération / dégagement",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 13,
+      "id": "MAN_013",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.5 - Mettre en place un sas / chaine de décontamination",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 14,
+      "id": "MAN_014",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.1 - Assurer le balisage du chantier",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 15,
+      "id": "MAN_015",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.2 - Couper les axes routiers",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 16,
+      "id": "MAN_016",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.3 - Couper l'alimentation électrique SNCF",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 17,
+      "id": "MAN_017",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.4 - Ralentir le circulation SNCF",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 18,
+      "id": "MAN_018",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.5 - Interrompre la circulation SNCF",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 19,
+      "id": "MAN_019",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "5.1 - Consignes de sécurité aux intervenants",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 20,
+      "id": "MAN_020",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "5.2 - Mettre en place un SSO",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 21,
+      "id": "MAN_021",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "5.3 - S’assurer de la coupure des énergies",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 22,
+      "id": "MAN_022",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "6.1 - Regrouper les personnes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 23,
+      "id": "MAN_023",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "6.2 - Informer les personnes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 24,
+      "id": "MAN_024",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 Reconnaitre l'intégralité des locaux",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 25,
+      "id": "MAN_025",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 - Mettre en place des moyens hydrauliques en protection",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 26,
+      "id": "MAN_026",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 - Assurer le désenfumage des locaux",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 27,
+      "id": "MAN_027",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 Créer un éxutoire en partie haute",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 28,
+      "id": "MAN_028",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.5 - Fractionner / évacuer le stockage",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 29,
+      "id": "MAN_029",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.6 - Faire la part du feu en …",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 30,
+      "id": "MAN_030",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.7 - Protéger les tiers",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 31,
+      "id": "MAN_031",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.1 - Attaque du feu à … (eau / Q = L/min)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 32,
+      "id": "MAN_032",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 - Attaque massive eau dopée / mousse (Q =)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 33,
+      "id": "MAN_033",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.3 Attaquer le feu par les communication existantes",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 34,
+      "id": "MAN_034",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.4 Attaquer le feu par l'exterieur",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 35,
+      "id": "MAN_035",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.1 - Réaliser un tapis de mousse (Q, hauteur)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 36,
+      "id": "MAN_036",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.1 - Établir un rideau d'eau",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 37,
+      "id": "MAN_037",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.2 Evacuer / Protéger les biens de valeur",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 38,
+      "id": "MAN_038",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 - Ventiler les locaux",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 39,
+      "id": "MAN_039",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 Mettre en place un réseau de mesures d'explosimétrie",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 40,
+      "id": "MAN_040",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 - Fractionner / évacuer le stockage",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 41,
+      "id": "MAN_041",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 - Assurer le refroidissement",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 42,
+      "id": "MAN_042",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.1 - Couper les énergies",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 43,
+      "id": "MAN_043",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 Assurer le refroidissement",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 44,
+      "id": "MAN_044",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 - Colmater les réseaux (eau, assainissement)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 45,
+      "id": "MAN_045",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 - Mettre en place un barrage (levée de terre)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 46,
+      "id": "MAN_046",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 - Mettre le site en retention",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 47,
+      "id": "MAN_047",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.1 - Mettre en place un rideau d'eau",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 48,
+      "id": "MAN_048",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 - Mettre en place un barrage",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 49,
+      "id": "MAN_049",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.3 - Récupérer le produit",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 50,
+      "id": "MAN_050",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.1 - Diluer le polluant",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 51,
+      "id": "MAN_051",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.2 - Neutraliser le polluant",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 52,
+      "id": "MAN_052",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 - Alimenter les engins à hauteur de Q = L/min",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 53,
+      "id": "MAN_053",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 - Assurer les norias",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 54,
+      "id": "MAN_054",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 - Procéder à l'alimentation (colonne, P. relais)",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 55,
+      "id": "MAN_055",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 - Réaliser des reconnaissances",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 56,
+      "id": "MAN_056",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 Mettre le site en retention",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 57,
+      "id": "MAN_057",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 Mettre en place un barrage",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 58,
+      "id": "MAN_058",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 Colmater les réseaux",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 59,
+      "id": "MAN_059",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.5 Déplacer les produits dangereux",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 60,
+      "id": "MAN_060",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.6 - Effectuer des relevés / Prélèvements",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 61,
+      "id": "MAN_061",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.1 - Mettre en place un chantier de récupération",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 62,
+      "id": "MAN_062",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 - Assurer le transvasement du produit",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full.json",
+      "kind": "maneuver",
+      "index": 63,
+      "id": "MAN_063",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.1 - Fixer la contamination",
+      "source_sha256": "222e7bfbdbb9806841c025861abe24b8c630a57365eeb6d2d0c92abbf64065ba"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 1,
+      "id": "OBJ_001",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Protéger les populations",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 2,
+      "id": "OBJ_002",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Limiter le nombre de victimes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 3,
+      "id": "OBJ_003",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Limiter l'aggravation de l'état des victimes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 4,
+      "id": "OBJ_004",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Éviter le suraccident routier / ferroviaire",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 5,
+      "id": "OBJ_005",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Protéger les intervenants",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 6,
+      "id": "OBJ_006",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Éviter la panique",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 7,
+      "id": "OBJ_007",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Enrayer la propagation à…",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 8,
+      "id": "OBJ_008",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Éteindre le foyer (principal / secondaire…)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 9,
+      "id": "OBJ_009",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Baisser l'intensité de l'incendie",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 10,
+      "id": "OBJ_010",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Préserver le bâtiment administratif /",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 11,
+      "id": "OBJ_011",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Éviter l'explosion",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 12,
+      "id": "OBJ_012",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Éviter les mises à feu",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 13,
+      "id": "OBJ_013",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Eviter la pollution",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 14,
+      "id": "OBJ_014",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Limiter la pollution",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 15,
+      "id": "OBJ_015",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Réduire les effets de la pollution",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 16,
+      "id": "OBJ_016",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer la permanence de l'eau",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 17,
+      "id": "OBJ_017",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "identifier le(s) produit(s) et le(s) risque(s)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 18,
+      "id": "OBJ_018",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer la récupération du produit",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "objective",
+      "index": 19,
+      "id": "OBJ_019",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Limiter la dispersion du produit",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 1,
+      "id": "MAN_001",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Confiner les personnes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 2,
+      "id": "MAN_002",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Évacuer les populations",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 3,
+      "id": "MAN_003",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Effectuer les mises en sécurité",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 4,
+      "id": "MAN_004",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Diluer / Disperser le flux toxique",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 5,
+      "id": "MAN_005",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Réaliser des reconnaissances",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 6,
+      "id": "MAN_006",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Rassembler les impliqués",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 7,
+      "id": "MAN_007",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Établir un périmètre de sécurité à… mètres",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 8,
+      "id": "MAN_008",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Réaliser des sauvetages",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 9,
+      "id": "MAN_009",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place et activer un PRV",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 10,
+      "id": "MAN_010",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "3.2 – Recenser et prendre en charge / évacuer les victimes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 11,
+      "id": "MAN_011",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Prendre en charge, médicaliser, évacuer les victimes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 12,
+      "id": "MAN_012",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Procéder à leur désincarcération / dégagement",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 13,
+      "id": "MAN_013",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un sas / chaine de décontamination",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 14,
+      "id": "MAN_014",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer le balisage du chantier",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 15,
+      "id": "MAN_015",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Couper les axes routiers",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 16,
+      "id": "MAN_016",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Couper l'alimentation électrique SNCF",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 17,
+      "id": "MAN_017",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Ralentir le circulation SNCF",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 18,
+      "id": "MAN_018",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Interrompre la circulation SNCF",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 19,
+      "id": "MAN_019",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Consignes de sécurité aux intervenants",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 20,
+      "id": "MAN_020",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un SSO",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 21,
+      "id": "MAN_021",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "S’assurer de la coupure des énergies",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 22,
+      "id": "MAN_022",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Regrouper les personnes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 23,
+      "id": "MAN_023",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Informer les personnes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 24,
+      "id": "MAN_024",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.1 Reconnaitre l'intégralité des locaux",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 25,
+      "id": "MAN_025",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place des moyens hydrauliques en protection",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 26,
+      "id": "MAN_026",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer le désenfumage des locaux",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 27,
+      "id": "MAN_027",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 Créer un éxutoire en partie haute",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 28,
+      "id": "MAN_028",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Fractionner / évacuer le stockage",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 29,
+      "id": "MAN_029",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Faire la part du feu en …",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 30,
+      "id": "MAN_030",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Protéger les tiers",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 31,
+      "id": "MAN_031",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Attaque du feu à … (eau / Q = L/min)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 32,
+      "id": "MAN_032",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Attaque massive eau dopée / mousse (Q =)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 33,
+      "id": "MAN_033",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.3 Attaquer le feu par les communication existantes",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 34,
+      "id": "MAN_034",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.4 Attaquer le feu par l'exterieur",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 35,
+      "id": "MAN_035",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Réaliser un tapis de mousse (Q, hauteur)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 36,
+      "id": "MAN_036",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Établir un rideau d'eau",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 37,
+      "id": "MAN_037",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "4.2 Evacuer / Protéger les biens de valeur",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 38,
+      "id": "MAN_038",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Ventiler les locaux",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 39,
+      "id": "MAN_039",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 Mettre en place un réseau de mesures d'explosimétrie",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 40,
+      "id": "MAN_040",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Fractionner / évacuer le stockage",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 41,
+      "id": "MAN_041",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer le refroidissement",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 42,
+      "id": "MAN_042",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Couper les énergies",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 43,
+      "id": "MAN_043",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "2.2 Assurer le refroidissement",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 44,
+      "id": "MAN_044",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Colmater les réseaux (eau, assainissement)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 45,
+      "id": "MAN_045",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un barrage (levée de terre)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 46,
+      "id": "MAN_046",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre le site en retention",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 47,
+      "id": "MAN_047",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un rideau d'eau",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 48,
+      "id": "MAN_048",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un barrage",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 49,
+      "id": "MAN_049",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Récupérer le produit",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 50,
+      "id": "MAN_050",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Diluer le polluant",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 51,
+      "id": "MAN_051",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Neutraliser le polluant",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 52,
+      "id": "MAN_052",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Alimenter les engins à hauteur de Q = L/min",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 53,
+      "id": "MAN_053",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer les norias",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 54,
+      "id": "MAN_054",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Procéder à l'alimentation (colonne, P. relais)",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 55,
+      "id": "MAN_055",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Réaliser des reconnaissances",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 56,
+      "id": "MAN_056",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.2 Mettre le site en retention",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 57,
+      "id": "MAN_057",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.3 Mettre en place un barrage",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 58,
+      "id": "MAN_058",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.4 Colmater les réseaux",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 59,
+      "id": "MAN_059",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "1.5 Déplacer les produits dangereux",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 60,
+      "id": "MAN_060",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Effectuer des relevés / Prélèvements",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 61,
+      "id": "MAN_061",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Mettre en place un chantier de récupération",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 62,
+      "id": "MAN_062",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Assurer le transvasement du produit",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_full_improved.json",
+      "kind": "maneuver",
+      "index": 63,
+      "id": "MAN_063",
+      "disposition": "mapped",
+      "reason": "Conservation avec identifiant stable ; conditions, contextes et statut revus.",
+      "original_label": "Fixer la contamination",
+      "source_sha256": "61b25d4dd75848dfcaf4e8fc0c723b0201dd368508eeaf64b633eb5404b19b0a"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 1,
+      "id": "OBJ_001",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Protéger les populations",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 2,
+      "id": "OBJ_002",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Limiter le nombre de victimes",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 3,
+      "id": "OBJ_003",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Limiter l'aggravation de l'état des victimes",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 4,
+      "id": "OBJ_004",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Éviter le suraccident",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 5,
+      "id": "OBJ_005",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Protéger les intervenants",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 6,
+      "id": "OBJ_006",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Éviter la panique",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 7,
+      "id": "OBJ_007",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Enrayer la propagation",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 8,
+      "id": "OBJ_008",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Éteindre le foyer",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 9,
+      "id": "OBJ_011",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Prévenir une explosion secondaire",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 10,
+      "id": "OBJ_014",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Limiter la pollution",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 11,
+      "id": "OBJ_020",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Assurer la prise en charge animale",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 12,
+      "id": "OBJ_016",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Maintenir la permanence de l'eau",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 13,
+      "id": "OBJ_017",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Identifier le(s) produit(s) et le(s) risque(s)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "objective",
+      "index": 14,
+      "id": "OBJ_003",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Organiser les secours médicaux (SUAP/SMV)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 1,
+      "id": "MAN_001",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Confiner les personnes",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 2,
+      "id": "MAN_002",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Évacuer les populations",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 3,
+      "id": "MAN_005",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Réaliser des reconnaissances",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 4,
+      "id": "MAN_006",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Rassembler les impliqués",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 5,
+      "id": "MAN_007",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place un périmètre de sécurité",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 6,
+      "id": "MAN_009",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place et activer un PRV",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 7,
+      "id": "MAN_010",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Recenser et prendre en charge/évacuer les victimes",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 8,
+      "id": "MAN_011",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Prendre en charge, médicaliser, évacuer",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 9,
+      "id": "MAN_014",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Assurer le balisage du chantier",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 10,
+      "id": "MAN_015",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Couper les axes routiers",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 11,
+      "id": "MAN_019",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Consignes de sécurité aux intervenants",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 12,
+      "id": "MAN_020",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place un SSO",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 13,
+      "id": "MAN_023",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Informer et rassurer les personnes",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 14,
+      "id": "MAN_CONTAMINATION",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Isoler la zone contaminée",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 15,
+      "id": "MAN_036",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Installer un rideau d'eau de protection",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 16,
+      "id": "MAN_031",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Attaque directe du foyer (eau/mousse)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 17,
+      "id": "MAN_039",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place un réseau de détection d'explosimétrie",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 18,
+      "id": "MAN_042",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Couper les énergies (gaz, élec.)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 19,
+      "id": "MAN_044",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Colmater les réseaux (eau, assainissement)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 20,
+      "id": "MAN_051",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Neutraliser le polluant",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 21,
+      "id": "MAN_ANIMALS",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Organiser la prise en charge des animaux",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 22,
+      "id": "MAN_053",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Assurer l’alimentation en eau (norias)",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 23,
+      "id": "MAN_060",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Effectuer des relevés et prélèvements",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge.json",
+      "kind": "maneuver",
+      "index": 24,
+      "id": "MAN_MEDICAL",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Déployer les moyens SUAP/SMV",
+      "source_sha256": "5683881ea2c4893dd2592e7da40790620c83c2f895783b2dd207e74782320d92"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 1,
+      "id": "OBJ_001",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Protéger les populations",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 2,
+      "id": "OBJ_003",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Secourir et médicaliser les victimes",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 3,
+      "id": "OBJ_004",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Prévenir les suraccidents",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 4,
+      "id": "OBJ_005",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Sécuriser les intervenants",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 5,
+      "id": "OBJ_022",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Maitriser la menace",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 6,
+      "id": "OBJ_014",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Limiter l'impact environnemental",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 7,
+      "id": "OBJ_021",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Stabiliser les structures",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "objective",
+      "index": 8,
+      "id": "OBJ_020",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; assertions documentaires non vérifiées du fichier source non reprises.",
+      "original_label": "Protéger et gérer les animaux",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 1,
+      "id": "MAN_002",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Évacuer les populations",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 2,
+      "id": "MAN_001",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Confiner les personnes",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 3,
+      "id": "MAN_007",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place un périmètre de sécurité",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 4,
+      "id": "MAN_014",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Assurer le balisage du chantier",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 5,
+      "id": "MAN_015",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Couper les axes routiers",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 6,
+      "id": "MAN_009",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place et activer un PRV",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 7,
+      "id": "MAN_010",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Recenser et prendre en charge les victimes",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 8,
+      "id": "MAN_031",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Attaque directe du foyer (eau/mousse)",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 9,
+      "id": "MAN_036",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en place un rideau d'eau",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 10,
+      "id": "MAN_039",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Installer un réseau de détection d'explosimétrie",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 11,
+      "id": "MAN_044",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Colmater les réseaux d'assainissement",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 12,
+      "id": "MAN_051",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Neutraliser le polluant",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 13,
+      "id": "MAN_053",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Assurer l’alimentation en eau (norias / relais)",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 14,
+      "id": "MAN_STRUCTURES",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Consolider les structures instables",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    },
+    {
+      "file": "saoiecl_knowledge_refined.json",
+      "kind": "maneuver",
+      "index": 15,
+      "id": "MAN_ANIMALS",
+      "disposition": "mapped",
+      "reason": "Consolidation sémantique ; anciennes prescriptions non vérifiées non reprises.",
+      "original_label": "Mettre en sécurité les animaux",
+      "source_sha256": "8d7fd043087250ab4b5198c552080cd7d02777ce9a8e0e6054ce73e078979e59"
+    }
+  ],
+  "command_source_refs": [
+    "GDO_COMMAND_FRAME",
+    "GDO_COMMAND_SAFETY",
+    "GDO_COMMAND_ANTICIPATION"
+  ],
+  "fact_definitions": [
+    {
+      "id": "access_control_resources_available",
+      "label": "Les moyens nécessaires au contrôle des accès sont disponibles"
+    },
+    {
+      "id": "affected_area_assessed",
+      "label": "La zone concernée a été évaluée"
+    },
+    {
+      "id": "benefit_risk_assessment_validated",
+      "label": "La balance bénéfice-risque de la manœuvre est validée par le commandement"
+    },
+    {
+      "id": "confinement_location_assessed",
+      "label": "Le lieu envisagé pour le confinement a été évalué"
+    },
+    {
+      "id": "defensive_position_validated",
+      "label": "La position défensive envisagée est validée"
+    },
+    {
+      "id": "evacuation_route_assessed",
+      "label": "Le cheminement d’évacuation a été évalué"
+    },
+    {
+      "id": "exposed_targets_identified",
+      "label": "Les personnes ou biens exposés ont été identifiés"
+    },
+    {
+      "id": "external_attack_plan_validated",
+      "label": "Le plan d’attaque extérieure défensive est validé"
+    },
+    {
+      "id": "external_spread_risk_confirmed",
+      "label": "Un risque de propagation externe est confirmé"
+    },
+    {
+      "id": "extinguishing_agent_compatibility_confirmed",
+      "label": "La compatibilité de l’agent extincteur avec les produits et matériaux présents est confirmée"
+    },
+    {
+      "id": "gas_hazard_assessed",
+      "label": "Le danger lié au gaz a été évalué"
+    },
+    {
+      "id": "gas_identification_confirmed",
+      "label": "L’identification du gaz est confirmée"
+    },
+    {
+      "id": "gas_operator_coordination_confirmed",
+      "label": "La coordination avec l’opérateur gaz est établie"
+    },
+    {
+      "id": "gas_shutoff_device_identified",
+      "label": "L’organe de coupure du gaz a été identifié"
+    },
+    {
+      "id": "gas_shutoff_operation_authorized",
+      "label": "La manœuvre de cet organe gaz est autorisée aux intervenants concernés"
+    },
+    {
+      "id": "hydraulic_resources_confirmed",
+      "label": "Les moyens hydrauliques nécessaires et leur alimentation sont confirmés"
+    },
+    {
+      "id": "marking_resources_available",
+      "label": "Les moyens de balisage nécessaires sont disponibles"
+    },
+    {
+      "id": "measurement_equipment_suitable",
+      "label": "Le matériel de mesure est adapté au gaz et aux conditions rencontrées"
+    },
+    {
+      "id": "measurement_plan_validated",
+      "label": "Le plan de mesures est validé"
+    },
+    {
+      "id": "perimeter_validated",
+      "label": "Le périmètre de sécurité retenu est validé par le commandement"
+    },
+    {
+      "id": "personnel_positions_coordinated",
+      "label": "Les positions des équipes et leurs actions sont coordonnées"
+    },
+    {
+      "id": "population_exposure_assessed",
+      "label": "L’exposition des personnes au danger a été évaluée"
+    },
+    {
+      "id": "product_compatibility_confirmed",
+      "label": "La compatibilité des produits employés et du produit concerné est confirmée"
+    },
+    {
+      "id": "protective_action_validated",
+      "label": "Le choix de la mesure de protection des personnes est validé"
+    },
+    {
+      "id": "qualified_measurement_team_available",
+      "label": "Une équipe qualifiée pour les mesures nécessaires est disponible"
+    },
+    {
+      "id": "qualified_resources_available",
+      "label": "Les personnels qualifiés et les matériels nécessaires sont disponibles"
+    },
+    {
+      "id": "radiant_heat_exposure_confirmed",
+      "label": "L’exposition au rayonnement thermique est confirmée"
+    },
+    {
+      "id": "rail_operator_coordination_confirmed",
+      "label": "La coordination avec l’exploitant ferroviaire est établie"
+    },
+    {
+      "id": "reception_location_identified",
+      "label": "Un lieu d’accueil des personnes évacuées a été identifié"
+    },
+    {
+      "id": "rescue_plan_validated",
+      "label": "Le plan de sauvetage est validé par le commandement"
+    },
+    {
+      "id": "rescue_resources_confirmed",
+      "label": "Les moyens nécessaires au sauvetage sont confirmés"
+    },
+    {
+      "id": "road_layout_assessed",
+      "label": "La configuration routière et la circulation ont été évaluées"
+    },
+    {
+      "id": "safe_relocation_conditions_confirmed",
+      "label": "Les conditions de sécurité du déplacement des personnes sont confirmées"
+    },
+    {
+      "id": "safe_shutoff_access_confirmed",
+      "label": "Les conditions de sécurité de l’accès à l’organe de coupure sont confirmées"
+    },
+    {
+      "id": "safety_conditions_not_met",
+      "label": "Un défaut des conditions de sécurité nécessaires est constaté"
+    },
+    {
+      "id": "safety_instructions_contradictory",
+      "label": "Une contradiction entre les consignes de sécurité est constatée"
+    },
+    {
+      "id": "safety_instructions_validated",
+      "label": "Les consignes de sécurité à transmettre sont validées"
+    },
+    {
+      "id": "specialist_advice_available",
+      "label": "L’avis du spécialiste compétent est disponible"
+    },
+    {
+      "id": "substance_identified",
+      "label": "Le produit concerné a été identifié"
+    },
+    {
+      "id": "substance_incompatible_or_unknown",
+      "label": "Une incompatibilité ou une incertitude sur le produit est constatée"
+    },
+    {
+      "id": "technical_procedure_validated",
+      "label": "La procédure technique applicable est validée"
+    },
+    {
+      "id": "traffic_protection_plan_validated",
+      "label": "Le dispositif de protection vis-à-vis de la circulation est validé"
+    },
+    {
+      "id": "victim_location_confirmed",
+      "label": "La localisation de la victime à secourir est confirmée"
+    }
+  ]
+}

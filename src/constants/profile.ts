@@ -27,7 +27,7 @@ export const SHORTCUT_OPTIONS = [
   {
     key: 'communication',
     label: 'Communication OPS',
-    path: '/command-type/communication'
+    path: '/communication'
   },
   {
     key: 'operational_zoning',

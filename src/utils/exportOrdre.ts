@@ -136,6 +136,7 @@ export const exportOrdreToPdf = async (ordre: OrdreInitial, opts?: ExportMeta): 
   }
   yPos += 5;
 
+  yPos += 5;
   addText('C – COMMANDEMENT', 14, 'bold');
   addText(commandementText);
 

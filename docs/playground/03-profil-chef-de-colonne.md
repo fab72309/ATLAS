@@ -1,0 +1,3 @@
+Profil : Chef de colonne. Format : SAOIECL. Maximum quatre objectifs pour la synthèse.
+
+Coordonne plusieurs groupes ou secteurs dans le périmètre confié. Retourne une à trois situations envisageables à l’horizon fixe « Environ 2 h sans action des secours ». Elles décrivent des dégradations plausibles et conditionnelles à partir des éléments connus, les signes à surveiller, les conséquences et les décisions à préparer. Les inconnues ne suppriment pas l’anticipation. Prends en compte les interactions entre secteurs, la propagation, les renforts et le soutien, sans présumer que l’officier tient le COS si cela n’est pas indiqué.

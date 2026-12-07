@@ -122,7 +122,8 @@ const normalizeProxyPayload = (payload: unknown) => {
   const record = payload as { sections?: unknown };
   if (!Array.isArray(record.sections)) return payload;
 
-  const mapped: Record<string, string> = {};
+  const mapped: Record<string, unknown> = {};
+  if ('_assistance' in record) mapped._assistance = record._assistance;
   record.sections.forEach((section) => {
     const sectionRecord = section as { title?: unknown; content?: unknown };
     if (!sectionRecord || typeof sectionRecord.content !== 'string') return;
@@ -286,6 +287,14 @@ export const analyzeEmergency = async (
     secondaryRisks?: string[];
     extraContext?: string;
     sections?: Record<string, string>;
+    resources?: Array<{ id: string; label: string; status: 'available' | 'requested' | 'engaged' | 'on_scene' }>;
+    means_catalog?: Array<{ id: string; label: string; category: string; capabilities: string; is_group: boolean }>;
+    operator?: { name: string };
+    oct?: { cos_to_codis: string[]; cos_to_sectors: Array<{ name: string; frequencies: string[] }>; crm: string[] };
+    observed_at?: string;
+    operational_function?: string;
+    scope?: string;
+    facts?: Array<{ id: string; value: boolean; observed_at: string; source: string }>;
   }
 ) => {
   try {
@@ -305,7 +314,15 @@ export const analyzeEmergency = async (
       dominante: opts?.dominante,
       secondaryRisks: opts?.secondaryRisks,
       extraContext: opts?.extraContext,
-      sections: opts?.sections
+      sections: opts?.sections,
+      resources: opts?.resources,
+      means_catalog: opts?.means_catalog,
+      operator: opts?.operator,
+      oct: opts?.oct,
+      observed_at: opts?.observed_at,
+      operational_function: opts?.operational_function,
+      scope: opts?.scope,
+      facts: opts?.facts
     };
 
     const attempt = async (url: string) => {
@@ -327,6 +344,12 @@ export const analyzeEmergency = async (
     }
 
     if (!response.ok) {
+      const failure = parseJsonSafely(rawText);
+      if (isRecord(failure) && ['clarification', 'invalid_proposal', 'invalid_input', 'unable', 'invalid_knowledge', 'incomplete_response', 'model_refusal'].includes(String(failure.code))) {
+        const message = typeof failure.error === 'string' ? failure.error : 'La proposition ne peut pas être appliquée.';
+        const issues = Array.isArray(failure.issues) ? failure.issues.filter((issue): issue is string => typeof issue === 'string') : [];
+        throw new Error([message, ...issues].join('\n'));
+      }
       const detail = isLegacyProxyAuthError(rawText)
         ? buildLegacyProxyErrorMessage(proxyConfig, rawText)
         : rawText;

@@ -1,3 +1,25 @@
+export interface OperationalAssistance {
+    contract_version: string;
+    knowledge_version: string;
+    level: 'group' | 'column' | 'site';
+    status: 'proposal';
+    generated_at: string;
+    limitations: string[];
+    assumptions: string[];
+    anticipation: Array<Record<string, unknown>>;
+    sector_proposals?: Array<{
+        sector_id: string;
+        name: string;
+        objective_id: string;
+        maneuver_ids: string[];
+        assigned_resource_ids: string[];
+        required_means: string[];
+        details: string;
+    }>;
+    sources: Array<{ id: string; title: string; url: string; locator: string }>;
+    review_required: true;
+}
+
 export interface AnalyseTactique {
     source_flux_cibles?: string;
     priorite_retenue?: string;
@@ -33,11 +55,14 @@ export interface ExecutionItem {
     moyen: string;
     moyen_supp?: string;
     details?: string;
+    objective_id?: string;
+    order_in_objective?: number;
     color?: string;
     type?: 'execution' | 'separator' | 'empty';
 }
 
 export interface OrdreInitial {
+    _assistance?: OperationalAssistance;
     _analyse_tactique?: AnalyseTactique;
     _colors?: OrdreSectionColors;
     S: SimpleSection;

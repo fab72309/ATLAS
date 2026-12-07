@@ -61,7 +61,7 @@ const SituationInput = () => {
 
     try {
       // La première sélection est la dominante, les suivantes sont les risques secondaires
-      const dominante = selectedRisks.length > 0 ? selectedRisks[0] : 'Incendie'; // Fallback par défaut si vide
+      const dominante = selectedRisks[0];
       const secondaryRisks = selectedRisks.slice(1);
 
       const analysis = await analyzeEmergency(situation, type as 'group' | 'column' | 'site' | 'communication', {
